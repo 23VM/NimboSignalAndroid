@@ -875,7 +875,172 @@
       padding: 1rem 0.75rem 1.25rem;
       letter-spacing: 0.08em;
     }
-  </style>
+  
+    /* ===== NIMBOSIGNAL v3.3: REDISEÑO VISUAL, GRÁFICAS EN VIVO Y MAPA SINCRONIZADO ===== */
+    .welcome-overlay .mode-choice:nth-child(1),
+    .welcome-overlay .mode-choice:nth-child(2) {
+      opacity: 1 !important;
+      animation: none !important;
+    }
+
+    .ns-dash-split {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1rem;
+      align-items: stretch;
+      margin: 0.75rem 0;
+    }
+    @media (max-width: 960px) {
+      .ns-dash-split {
+        grid-template-columns: 1fr;
+      }
+    }
+    .ns-dash-split > .verdict-box,
+    .ns-dash-split > .flood-status-box {
+      margin: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .ns-charts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin: 0.9rem 0;
+    }
+    @media (max-width: 860px) {
+      .ns-charts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .ns-chart-card {
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 0.95rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .ns-chart-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .ns-chart-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.42rem;
+    }
+    .ns-chart-sub {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+    }
+    .ns-chart-svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+      padding-top: 0.15rem;
+    }
+    .ns-chart-svg {
+      width: 100%;
+      min-width: 310px;
+      height: 185px;
+      display: block;
+    }
+    .ns-chart-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      border-top: 1px dashed var(--border);
+      padding-top: 0.45rem;
+    }
+    .ns-chart-keys {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+    .ns-chart-key {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-weight: 600;
+    }
+    .ns-chart-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+    .ns-chart-readout {
+      font-weight: 700;
+      color: var(--cyan);
+    }
+
+    /* Leyenda sincronizada de marcadores en Mapa Interactivo */
+    .ns-map-sync-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      padding: 0.6rem 0.85rem;
+      border-radius: 12px;
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      margin-bottom: 0.55rem;
+      font-size: 0.78rem;
+    }
+    .ns-map-legend-items {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .ns-map-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-weight: 600;
+      color: var(--text-body);
+    }
+    .ns-map-pin-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.28);
+      display: inline-block;
+    }
+    .ns-file-pick-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.55rem 0.95rem;
+      border-radius: 11px;
+      background: var(--cyan);
+      color: #06131f;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      margin-top: 0.35rem;
+    }
+
+</style>
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style id="ns-css">
@@ -954,88 +1119,307 @@ window.nsFmtHour12 = function(h24) {
 };
 </script>
 <script>(function(){window.nsHHMM=window.nsHHMM||function(){return new Date().toLocaleTimeString('es-EC',{hour:'2-digit',minute:'2-digit',hour12:true})};const F=window.fetch;window.fetch=function(u,o){try{if(typeof u==='string'&&/^https?:\/\/(api\.open-meteo\.com|geocoding-api\.open-meteo\.com|nominatim\.openstreetmap\.org)/.test(u)){if(!/[?&]_t=/.test(u))u+=(u.indexOf('?')>-1?'&':'?')+'_t='+Date.now();o=Object.assign({cache:'no-store'},o||{})}}catch(e){}return F.call(this,u,o)}})();</script>
-<script>window.nsNorm=function(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()};window.NS_DATA={s:`Unidad Educativa María Andrea|Pasaje|-3.3235|-79.8110|2|Zona urbana central
-Unidad Educativa Aurelio Prieto Muelas|Pasaje|-3.3330|-79.8150|1|Loma de Franco; calles bajas
-Unidad Educativa Casacay|Pasaje|-3.3189|-79.7365|1|Parroquia Casacay; vigilar río Jubones
-Unidad Educativa Juan Pablo II|Pasaje|-3.3280|-79.8030|2|Zona urbana
-Unidad Educativa Simón Bolívar|Pasaje|-3.3250|-79.8090|2|Centro de Pasaje
-Unidad Educativa Madre María Berenice|Pasaje|-3.3305|-79.8095|2|Zona urbana
-Unidad Educativa Ing. José Corsino Cárdenas|Pasaje|-3.3200|-79.8000|2|Zona norte
-Unidad Educativa Buenavista|Pasaje|-3.3050|-79.8380|2|Vía rural a Buenavista
-Unidad Educativa La Peaña|Pasaje|-3.3420|-79.8240|1|Zona baja; acumula agua
-Unidad Educativa Uzhcurrumi|Pasaje|-3.3560|-79.6400|1|Vía rural hacia la cordillera
-Unidad Educativa Progreso|Pasaje|-3.3860|-79.7660|2|Vía rural Pasaje–Progreso
-Unidad Educativa Tres Cerritos|Pasaje|-3.3990|-79.8460|2|Vía rural
-Unidad Educativa Cañaquemada|Pasaje|-3.3480|-79.9030|2|Vía a El Guabo
-Colegio Kléber Franco Cruz|Machala|-3.2610|-79.9570|2|Vía Pasaje–Machala
-Unidad Educativa Ismael Pérez Pazmiño|Machala|-3.2565|-79.9590|2|Centro de Machala
-Unidad Educativa El Oro|Machala|-3.2590|-79.9540|2|Centro de Machala
-Unidad Educativa Mario Minuche|Machala|-3.2700|-79.9500|1|Sur de Machala; calles bajas
-Unidad Educativa Atahualpa|Machala|-3.2540|-79.9610|2|Zona urbana
-Unidad Educativa Machala|Machala|-3.2575|-79.9560|2|Centro de Machala
-Unidad Educativa Simón Bolívar (Machala)|Machala|-3.2620|-79.9630|2|Zona urbana
-Unidad Educativa Héroes del 41|Machala|-3.2650|-79.9520|1|Sector bajo del sur
-Unidad Educativa República del Ecuador|Machala|-3.2500|-79.9580|2|Zona norte
-Unidad Educativa Juan Montalvo|Machala|-3.2610|-79.9500|2|Zona urbana
-Unidad Educativa Puerto Bolívar|Machala|-3.2660|-79.9660|1|Zona de marea
-Unidad Educativa La Providencia|Machala|-3.2740|-79.9640|1|Sector bajo; acumula agua
-Unidad Educativa UNEI|Machala|-3.2480|-79.9620|2|Zona norte
-Unidad Educativa Principito|Machala|-3.2540|-79.9500|3|Zona urbana
-Unidad Educativa Marcel Laniado de Wind|Machala|-3.2480|-79.9700|2|Zona urbana
-Unidad Educativa Zoila Ugarte de Landívar|Santa Rosa|-3.4490|-79.9590|2|Centro de Santa Rosa
-Unidad Educativa Jambelí|Santa Rosa|-3.2606|-80.0116|1|Acceso por lancha
-Unidad Educativa Santa Rosa|Santa Rosa|-3.4510|-79.9620|2|Centro
-Unidad Educativa Demetrio Aguilera Malta|Santa Rosa|-3.4470|-79.9550|2|Zona urbana
-Unidad Educativa Modesto Chávez Franco|Santa Rosa|-3.4530|-79.9650|2|Zona urbana
-Unidad Educativa Puerto Jelí|Santa Rosa|-3.4190|-79.9560|1|Zona baja de estero
-Unidad Educativa Bellavista|Santa Rosa|-3.4300|-79.9800|2|Vía rural
-Unidad Educativa Torata|Santa Rosa|-3.4660|-79.9400|2|Vía rural
-Unidad Educativa La Avanzada|Santa Rosa|-3.4900|-79.9000|2|Vía rural
-Unidad Educativa Remigio Geo Gómez Guerrero|Huaquillas|-3.4750|-80.2290|1|Zona baja fronteriza
-Unidad Educativa Huaquillas|Huaquillas|-3.4770|-80.2320|1|Centro
-Unidad Educativa Ecuador (Huaquillas)|Huaquillas|-3.4790|-80.2280|1|Zona baja
-Unidad Educativa Monseñor Leonidas Proaño|Huaquillas|-3.4720|-80.2350|1|Zona baja
-Unidad Educativa Sara Serrano de Maridueña|Huaquillas|-3.4800|-80.2330|1|Zona baja
-Unidad Educativa Asaád Bucaram|Arenillas|-3.5510|-80.0700|2|Centro de Arenillas
-Unidad Educativa Arenillas|Arenillas|-3.5520|-80.0720|2|Centro
-Unidad Educativa Camilo Gallegos Domínguez|Arenillas|-3.5490|-80.0690|2|Zona urbana
-Unidad Educativa Ciudad de Arenillas|Arenillas|-3.5530|-80.0740|2|Zona urbana
-Unidad Educativa Palmales|Arenillas|-3.5700|-80.0900|2|Vía rural
-Unidad Educativa José María Velasco Ibarra|El Guabo|-3.2340|-79.8330|2|Centro de El Guabo
-Unidad Educativa El Guabo|El Guabo|-3.2330|-79.8350|2|Centro
-Unidad Educativa Tendales|El Guabo|-3.2800|-79.8300|2|Vía rural
-Unidad Educativa Barbones|El Guabo|-3.3100|-79.8950|1|Zona baja
-Unidad Educativa Río Bonito|El Guabo|-3.2400|-79.7850|2|Vía rural
-Unidad Educativa La Iberia|El Guabo|-3.2500|-79.8450|2|Vía rural
-Unidad Educativa Piñas|Piñas|-3.6840|-79.6830|3|Zona de ladera
-Unidad Educativa Zaruma|Zaruma|-3.6830|-79.6160|3|Calles en pendiente
-Unidad Educativa Portovelo|Portovelo|-3.7170|-79.6170|3|Calles en pendiente
-Unidad Educativa Atahualpa (Paccha)|Atahualpa|-3.6150|-79.7300|3|Vía de montaña
-Unidad Educativa Balsas|Balsas|-3.7660|-79.8150|2|Vía de montaña
-Unidad Educativa Chilla|Chilla|-3.5700|-79.6450|3|Vía de montaña
-Unidad Educativa Las Lajas (La Victoria)|Las Lajas|-3.8050|-80.0800|2|Vía rural
-Unidad Educativa Marcabelí|Marcabelí|-3.7870|-79.9190|2|Vía rural`,v:`Vía Pasaje–Machala (sector Buenavista)|Pasaje|-3.3050|-79.8450|2|Autopista Machala–Pasaje
-Puente sobre el Jubones (Casacay)|Pasaje|-3.3200|-79.7400|1|Espere a que baje el caudal
-Av. 25 de Junio|Machala|-3.2600|-79.9580|1|Av. Bolívar Madero Vargas
-Av. Ferroviaria|Machala|-3.2700|-79.9560|1|Av. Arízaga
-Av. Bolívar Madero Vargas|Machala|-3.2620|-79.9480|2|Av. Las Palmeras
-Av. Las Palmeras|Machala|-3.2670|-79.9610|2|Av. 25 de Junio
-Circunvalación Norte|Machala|-3.2450|-79.9560|2|Av. Rocafuerte
-Av. Panamericana (centro)|Santa Rosa|-3.4520|-79.9590|1|Calle Sucre
-Av. Circunvalación|Huaquillas|-3.4770|-80.2300|1|Av. La República
-Av. Quito (centro)|El Guabo|-3.2330|-79.8340|2|Vía Panamericana
-Av. 9 de Octubre (Malecón)|Guayaquil|-2.1900|-79.8800|2|Av. Malecón Simón Bolívar
-Av. Francisco de Orellana|Guayaquil|-2.1500|-79.9000|1|Av. de las Américas
-Av. de las Américas|Guayaquil|-2.1650|-79.8850|2|Av. Carlos Julio Arosemena
-Vía a Samborondón|Guayaquil|-2.1400|-79.8600|1|Puente de la Unidad Nacional
-Av. Universitaria|Babahoyo|-1.8020|-79.5350|1|Av. 25 de Junio
-Av. Reales Tamarindos|Portoviejo|-1.0480|-80.4570|1|Av. Manabí
-Av. 4 de Noviembre|Manta|-0.9510|-80.7140|2|Av. Flavio Reyes
-Av. Libertad|Esmeraldas|0.9610|-79.6540|1|Av. Kennedy
-Quebrada El Tejar (Av. Maldonado)|Quito|-0.2400|-78.5150|1|Av. Napo
-Av. Mariscal Sucre (Occidental)|Quito|-0.2000|-78.5220|2|Av. 10 de Agosto
-Av. Loja (Machángara)|Cuenca|-2.9100|-78.9900|2|Av. de las Américas
-Av. 12 de Abril|Cuenca|-2.9050|-79.0090|2|Av. Solano`,p:`General Villamil Playas|Guayas|-2.6300|-80.3900|1|Oleaje moderado
+<script>window.nsNorm=function(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()};window.NS_DATA={s:`Unidad Educativa Carmen Mora de Encalada|Pasaje|-3.32645|-79.80475|2|Av. Rocafuerte entre Colón y Ochoa León, centro de Pasaje
+Colegio Dr. José Ochoa León|Pasaje|-3.31980|-79.80580|3|Av. Jubones, zona norte de Pasaje
+Unidad Educativa Manuel González|Pasaje|-3.32740|-79.80760|2|Calle Bolívar y Machala, centro de Pasaje
+Unidad Educativa María Andrea|Pasaje|-3.32480|-79.81050|2|Calle Ochoa León y Av. Quito (Sector El Puente), Pasaje
+Unidad Educativa Aurelio Prieto Muelas|Pasaje|-3.33500|-79.79980|1|Ciudadela Loma de Franco (sector sureste), calles bajas
+Unidad Educativa Particular Juan Pablo II|Pasaje|-3.32180|-79.80750|2|Calle Piedrahíta / Av. Jubones, norte-centro de Pasaje
+Unidad Educativa Simón Bolívar|Pasaje|-3.32520|-79.80850|2|Calle Machala y Av. Quito, centro de Pasaje
+Unidad Educativa Madre María Berenice|Pasaje|-3.33020|-79.80820|2|Calle Tarqui y Av. Perimetral Sur, Pasaje
+Unidad Educativa Ing. José Corsino Cárdenas|Pasaje|-3.31850|-79.80150|2|Cdla. El Maestro / Miraflores, norte de Pasaje
+Unidad Educativa Casacay|Pasaje|-3.31580|-79.73950|1|Centro de Parroquia Casacay; vigilar río Jubones
+Unidad Educativa Buenavista|Pasaje|-3.30450|-79.83900|2|Centro de Parroquia Buenavista, Pasaje
+Unidad Educativa La Peaña|Pasaje|-3.34180|-79.82550|1|Centro de Parroquia La Peaña; zona baja
+Unidad Educativa Uzhcurrumi|Pasaje|-3.32150|-79.60450|1|Centro de Parroquia Uzhcurrumi, vía a la cordillera
+Unidad Educativa Progreso|Pasaje|-3.41250|-79.74200|2|Centro de Parroquia El Progreso, Pasaje
+Unidad Educativa Tres Cerritos|Pasaje|-3.39200|-79.83500|2|Sitio Tres Cerritos, parroquia Buenavista, Pasaje
+Unidad Educativa Cañaquemada|Pasaje|-3.34650|-79.89800|2|Parroquia Cañaquemada, vía Pasaje–El Guabo
+Colegio Kléber Franco Cruz|Machala|-3.26180|-79.94650|2|Av. 25 de Junio, entrada este (Vía Pasaje–Machala)
+Unidad Educativa Nueve de Octubre|Machala|-3.25880|-79.95950|2|Av. 9 de Octubre y Páez, centro de Machala
+Unidad Educativa Ismael Pérez Pazmiño|Machala|-3.25620|-79.95850|2|Av. Las Palmeras y Rocafuerte, centro de Machala
+Unidad Educativa El Oro|Machala|-3.25950|-79.95400|2|Calle Boyacá y Junín, centro de Machala
+Unidad Educativa Mario Minuche|Machala|-3.27150|-79.95100|1|Sur de Machala; calles bajas
+Unidad Educativa Atahualpa|Machala|-3.25350|-79.96150|2|Zona norte-centro de Machala
+Unidad Educativa Machala|Machala|-3.25750|-79.95600|2|Centro de Machala
+Unidad Educativa Simón Bolívar (Machala)|Machala|-3.26200|-79.96300|2|Zona urbana oeste de Machala
+Unidad Educativa Héroes del 41|Machala|-3.26500|-79.95200|1|Sector bajo del sur de Machala
+Unidad Educativa República del Ecuador|Machala|-3.25000|-79.95800|2|Zona norte de Machala
+Unidad Educativa Juan Montalvo|Machala|-3.26100|-79.95000|2|Zona urbana de Machala
+Unidad Educativa Puerto Bolívar|Machala|-3.26650|-79.96750|1|Malecón de Puerto Bolívar; zona de marea
+Unidad Educativa La Providencia|Machala|-3.27400|-79.96400|1|Sector La Providencia; calles bajas
+Unidad Educativa UNEI|Machala|-3.24800|-79.96200|2|Sector norte de Machala
+Unidad Educativa Principito|Machala|-3.25400|-79.95000|3|Zona urbana este de Machala
+Unidad Educativa Marcel Laniado de Wind|Machala|-3.24750|-79.96950|2|Av. Edgar Córdova Polo, norte de Machala
+Unidad Educativa Zoila Ugarte de Landívar|Santa Rosa|-3.44900|-79.95900|2|Centro de Santa Rosa
+Unidad Educativa Santa Rosa|Santa Rosa|-3.45100|-79.96200|2|Centro de Santa Rosa
+Unidad Educativa Demetrio Aguilera Malta|Santa Rosa|-3.44700|-79.95500|2|Zona urbana de Santa Rosa
+Unidad Educativa Modesto Chávez Franco|Santa Rosa|-3.45300|-79.96500|2|Zona urbana de Santa Rosa
+Unidad Educativa Jambelí|Santa Rosa|-3.26060|-80.01160|1|Isla Jambelí (Cantón Santa Rosa); acceso por lancha
+Unidad Educativa Puerto Jelí|Santa Rosa|-3.41900|-79.95600|1|Parroquia Puerto Jelí; zona baja de estero
+Unidad Educativa Bellavista|Santa Rosa|-3.43000|-79.98000|2|Parroquia Bellavista, Santa Rosa
+Unidad Educativa Torata|Santa Rosa|-3.46600|-79.94000|2|Parroquia Torata, Santa Rosa
+Unidad Educativa La Avanzada|Santa Rosa|-3.49000|-79.90000|2|Parroquia La Avanzada, Santa Rosa
+Unidad Educativa Remigio Geo Gómez Guerrero|Huaquillas|-3.47500|-80.22900|1|Zona baja fronteriza de Huaquillas
+Unidad Educativa Huaquillas|Huaquillas|-3.47700|-80.23200|1|Centro de Huaquillas
+Unidad Educativa Ecuador (Huaquillas)|Huaquillas|-3.47900|-80.22800|1|Zona baja de Huaquillas
+Unidad Educativa Monseñor Leonidas Proaño|Huaquillas|-3.47200|-80.23500|1|Zona baja de Huaquillas
+Unidad Educativa Sara Serrano de Maridueña|Huaquillas|-3.48000|-80.23300|1|Zona baja de Huaquillas
+Unidad Educativa Asaád Bucaram|Arenillas|-3.55100|-80.07000|2|Centro de Arenillas
+Unidad Educativa Arenillas|Arenillas|-3.55200|-80.07200|2|Centro de Arenillas
+Unidad Educativa Camilo Gallegos Domínguez|Arenillas|-3.54900|-80.06900|2|Zona urbana de Arenillas
+Unidad Educativa Ciudad de Arenillas|Arenillas|-3.55300|-80.07400|2|Zona urbana de Arenillas
+Unidad Educativa Palmales|Arenillas|-3.57000|-80.09000|2|Parroquia Palmales, Arenillas
+Unidad Educativa José María Velasco Ibarra|El Guabo|-3.23400|-79.83300|2|Centro de El Guabo
+Unidad Educativa El Guabo|El Guabo|-3.23300|-79.83500|2|Centro de El Guabo
+Unidad Educativa Tendales|El Guabo|-3.28000|-79.83000|2|Parroquia Tendales, El Guabo
+Unidad Educativa Barbones|El Guabo|-3.31000|-79.89500|1|Parroquia Barbones; zona baja
+Unidad Educativa Río Bonito|El Guabo|-3.24000|-79.78500|2|Parroquia Río Bonito, El Guabo
+Unidad Educativa La Iberia|El Guabo|-3.25000|-79.84500|2|Parroquia La Iberia, El Guabo
+Unidad Educativa Piñas|Piñas|-3.68400|-79.68300|3|Centro de Piñas; zona de ladera
+Unidad Educativa Sagrado Corazón (Piñas)|Piñas|-3.68150|-79.68100|3|Zona urbana de Piñas
+Unidad Educativa Zaruma|Zaruma|-3.69150|-79.61250|3|Centro histórico de Zaruma; calles en pendiente
+Unidad Educativa San Juan Bosco (Zaruma)|Zaruma|-3.68950|-79.61400|3|Zona urbana de Zaruma
+Unidad Educativa Portovelo|Portovelo|-3.71700|-79.61700|3|Centro de Portovelo
+Unidad Educativa Atahualpa (Paccha)|Atahualpa|-3.59100|-79.66750|3|Cabecera cantonal Paccha, Atahualpa
+Unidad Educativa Balsas|Balsas|-3.76600|-79.81500|2|Centro de Balsas
+Unidad Educativa Chilla|Chilla|-3.46150|-79.58900|3|Cabecera cantonal Chilla
+Unidad Educativa Las Lajas (La Victoria)|Las Lajas|-3.78500|-80.06200|2|Cabecera cantonal La Victoria, Las Lajas
+Unidad Educativa Marcabelí|Marcabelí|-3.78700|-79.91900|2|Centro de Marcabelí
+Colegio Nacional Vicente Rocafuerte|Guayaquil|-2.19600|-79.88600|1|Av. Quito y Vélez, centro de Guayaquil
+Unidad Educativa Javier|Guayaquil|-2.15920|-79.92780|2|Vía a la Costa Km 5.5, Guayaquil
+Colegio Nacional Guayaquil|Guayaquil|-2.20350|-79.89200|1|Gómez Rendón y Av. Quito, Guayaquil
+Unidad Educativa Cristóbal Colón|Guayaquil|-2.21250|-79.88650|2|Barrio del Centenario, sur de Guayaquil
+Colegio Americano de Guayaquil|Guayaquil|-2.14250|-79.90850|2|Av. Juan Tanca Marengo, norte de Guayaquil
+Unidad Educativa Aguirre Abad|Guayaquil|-2.17150|-79.88950|2|Av. de las Américas, Guayaquil
+Unidad Educativa Amarilis Fuentes Alcívar|Guayaquil|-2.22600|-79.89400|1|Sur de Guayaquil; sector bajo
+Unidad Educativa Dolores Sucre|Guayaquil|-2.16400|-79.89750|2|Sector Urdesa / Norte de Guayaquil
+Unidad Educativa Espíritu Santo|Guayaquil|-2.16200|-79.90550|2|Av. Las Aguas, Urdesa Norte, Guayaquil
+Unidad Educativa San José La Salle|Guayaquil|-2.19850|-79.88250|1|Calle Tomás Martínez, centro de Guayaquil
+Unidad Educativa Liceo Panamericano|Samborondón|-2.13800|-79.86500|2|Av. Samborondón Km 3.5, Samborondón
+Unidad Educativa Torremar|Samborondón|-2.07500|-79.86600|2|Vía a Salitre / Samborondón
+Unidad Educativa Eloy Alfaro (Durán)|Durán|-2.17450|-79.83500|1|Av. Nicolás Lapentti, Durán
+Unidad Educativa Provincia del Guayas|Durán|-2.16900|-79.82950|1|Sector El Recreo, Durán
+Unidad Educativa Velasco Ibarra (Milagro)|Milagro|-2.13500|-79.59300|1|Centro de Milagro, Guayas
+Unidad Educativa Otto Arosemena Gómez|Milagro|-2.13900|-79.58800|1|Zona urbana de Milagro, Guayas
+Unidad Educativa Juan Bautista Aguirre|Daule|-1.86550|-79.97800|1|Centro de Daule, Guayas
+Unidad Educativa Rashid Torbay|General Villamil Playas|-2.63100|-80.38850|1|Centro de General Villamil Playas, Guayas
+Instituto Nacional Mejía|Quito|-0.21700|-78.51300|2|Calle Vargas y Ante, Centro Histórico de Quito
+Colegio Nacional Juan Pío Montúfar|Quito|-0.24450|-78.51850|2|Av. Napo, sur de Quito
+Unidad Educativa Municipal Sebastián de Benalcázar|Quito|-0.17550|-78.48100|2|Av. 6 de Diciembre e Irlanda, norte de Quito
+Colegio Experimental 24 de Mayo|Quito|-0.18450|-78.49650|2|Av. América y Mariana de Jesús, Quito
+Unidad Educativa Simón Bolívar (Quito)|Quito|-0.21600|-78.50450|2|Calle Ríos, sector La Tola, Quito
+Unidad Educativa San Gabriel|Quito|-0.18150|-78.49700|2|Av. América y Rumipamba, Quito
+Unidad Educativa Quitumbe|Quito|-0.29100|-78.54800|1|Av. Cóndor Ñan, Quitumbe, sur de Quito
+Colegio Nacional Técnico Sucre|Quito|-0.23850|-78.52200|2|Sector Villaflora, sur de Quito
+Unidad Educativa Juan Montalvo (Quito)|Quito|-0.20150|-78.50850|2|Sector El Dorado / Gatto Sobral, Quito
+Unidad Educativa Municipal Eugenio Espejo|Quito|-0.15850|-78.47650|2|Sector Pambachupa / Norte de Quito
+Unidad Educativa Juan de Salinas|Sangolquí|-0.33400|-78.44800|2|Centro de Sangolquí, Valle de los Chillos
+Unidad Educativa Natalia Jarrín|Cayambe|0.04200|-78.14450|2|Centro de Cayambe, Pichincha
+Unidad Educativa Mariano Negrete|Machachi|-0.51050|-78.56650|2|Centro de Machachi, Mejía
+Colegio Nacional Benigno Malo|Cuenca|-2.89950|-79.00750|2|Av. Solano y 12 de Abril, Cuenca
+Unidad Educativa Manuela Garaicoa de Calderón|Cuenca|-2.89400|-79.01000|2|Av. Loja y El Batán, Cuenca
+Unidad Educativa Técnico Salesiano|Cuenca|-2.89150|-78.99350|2|Calle Don Bosco y Av. de las Américas, Cuenca
+Unidad Educativa Herlinda Toral|Cuenca|-2.90550|-79.01450|2|Av. 12 de Abril y Loja, Cuenca
+Unidad Educativa César Dávila Andrade|Cuenca|-2.88750|-79.01950|2|Av. Ordóñez Lasso, Cuenca
+Unidad Educativa Rafael Borja|Cuenca|-2.91200|-79.02800|2|Sector Baños / Misicata, Cuenca
+Unidad Educativa Miguel Malo González|Gualaceo|-2.89050|-78.77950|2|Centro de Gualaceo, Azuay
+Unidad Educativa Ciudad de Paute|Paute|-2.77900|-78.76200|2|Centro de Paute, Azuay
+Unidad Educativa Bolívar|Ambato|-1.24120|-78.62850|2|Calle Sucre y Lalama, centro de Ambato
+Unidad Educativa Guayaquil (Ambato)|Ambato|-1.24750|-78.62300|2|Av. Cevallos y Unidad Nacional, Ambato
+Unidad Educativa Tirso de Molina|Ambato|-1.25300|-78.63400|2|Av. Los Chasquis, Ambato
+Unidad Educativa Ambato|Ambato|-1.23600|-78.61800|2|Sector Ingahurco, Ambato
+Unidad Educativa Oscar Efrén Reyes|Baños de Agua Santa|-1.39650|-78.42350|2|Centro de Baños de Agua Santa, Tungurahua
+Unidad Educativa Mariano Benítez|Pelileo|-1.33050|-78.54250|2|Centro de Pelileo, Tungurahua
+Unidad Educativa Pedro Vicente Maldonado|Riobamba|-1.67250|-78.64850|2|Calle Primera Constituyente y Larrea, Riobamba
+Unidad Educativa San Felipe Neri|Riobamba|-1.67050|-78.65100|2|Calle Velasco y Orozco, Riobamba
+Unidad Educativa Riobamba|Riobamba|-1.66500|-78.65800|2|Av. Daniel León Borja, Riobamba
+Unidad Educativa Alfredo Pérez Guerrero|Guano|-1.60750|-78.64350|2|Centro de Guano, Chimborazo
+Unidad Educativa Vicente León|Latacunga|-0.93450|-78.61550|2|Calle Sánchez de Orellana, Latacunga
+Unidad Educativa Ramón Barba Naranjo|Latacunga|-0.92800|-78.61900|2|Norte de Latacunga
+Unidad Educativa Provincia de Cotopaxi|Pujilí|-0.95750|-78.69600|2|Centro de Pujilí, Cotopaxi
+Unidad Educativa Nacional Salcedo|Salcedo|-1.04550|-78.59050|2|Centro de Salcedo, Cotopaxi
+Unidad Educativa Pedro Carbo|Guaranda|-1.59200|-79.00100|2|Centro de Guaranda, Bolívar
+Unidad Educativa Verbo Divino|Guaranda|-1.58950|-79.00350|2|Zona urbana de Guaranda, Bolívar
+Colegio Nacional Teodoro Gómez de la Torre|Ibarra|0.34850|-78.11950|2|Av. Mariano Acosta y Bolívar, Ibarra
+Unidad Educativa Ibarra|Ibarra|0.35400|-78.12400|2|Av. El Retorno, Ibarra
+Unidad Educativa San Francisco|Ibarra|0.35100|-78.12150|2|Centro de Ibarra
+Unidad Educativa Otavalo|Otavalo|0.23450|-78.26100|2|Centro de Otavalo, Imbabura
+Unidad Educativa República del Ecuador (Otavalo)|Otavalo|0.23200|-78.26350|2|Zona urbana de Otavalo, Imbabura
+Unidad Educativa Luis Ulpiano de la Torre|Cotacachi|0.30150|-78.26400|2|Centro de Cotacachi, Imbabura
+Unidad Educativa Alberto Enríquez|Atuntaqui|0.33350|-78.21450|2|Centro de Atuntaqui, Antonio Ante
+Unidad Educativa Bolívar (Tulcán)|Tulcán|0.81200|-77.71700|2|Centro de Tulcán, Carchi
+Unidad Educativa Vicente Fierro|Tulcán|0.80950|-77.71950|2|Zona urbana de Tulcán, Carchi
+Colegio Nacional Olmedo|Portoviejo|-1.05350|-80.45350|1|Av. Urbina y Che Guevara, Portoviejo
+Unidad Educativa Cristo Rey|Portoviejo|-1.05750|-80.45900|2|Av. Reales Tamarindos, Portoviejo
+Unidad Educativa 12 de Marzo|Portoviejo|-1.04900|-80.45650|2|Av. Manabí, Portoviejo
+Unidad Educativa Uruguay|Portoviejo|-1.05500|-80.44950|1|Centro de Portoviejo
+Unidad Educativa Cinco de Junio|Manta|-0.95300|-80.72200|2|Av. 4 de Noviembre y Calle 13, Manta
+Unidad Educativa Manta|Manta|-0.95850|-80.71550|2|Av. 113, sector Tarqui, Manta
+Unidad Educativa Stella Maris|Manta|-0.94650|-80.73350|2|Av. Flavio Reyes, Barbasquillo, Manta
+Unidad Educativa Tarqui|Manta|-0.95100|-80.71100|1|Parroquia Tarqui, Manta
+Unidad Educativa Eugenio Espejo (Chone)|Chone|-0.68350|-80.10050|1|Centro de Chone, Manabí
+Unidad Educativa Raymundo Aveiga|Chone|-0.68100|-80.09750|1|Zona urbana de Chone, Manabí
+Unidad Educativa Eloy Alfaro (Bahía)|Bahía de Caráquez|-0.60150|-80.42350|1|Centro de Bahía de Caráquez, Sucre
+Unidad Educativa Aníbal San Andrés|Montecristi|-1.04650|-80.65850|2|Centro de Montecristi, Manabí
+Unidad Educativa Alejo Lascano|Jipijapa|-1.34850|-80.57850|2|Centro de Jipijapa, Manabí
+Unidad Educativa El Carmen|El Carmen|-0.27350|-79.46150|2|Centro de El Carmen, Manabí
+Unidad Educativa 5 de Agosto|Esmeraldas|0.96150|-79.65300|1|Av. Libertad y Bolívar, Esmeraldas
+Unidad Educativa Sagrado Corazón|Esmeraldas|0.95800|-79.65550|2|Centro de Esmeraldas
+Unidad Educativa Luis Tello|Esmeraldas|0.96750|-79.65150|2|Sector Las Palmas, Esmeraldas
+Unidad Educativa Vargas Torres|Esmeraldas|0.95200|-79.65750|1|Ribera del Río Esmeraldas
+Unidad Educativa Atacames|Atacames|0.86850|-79.84450|1|Centro de Atacames, Esmeraldas
+Unidad Educativa Quinindé|Quinindé|0.31750|-79.46750|1|Centro de Rosa Zárate, Quinindé
+Unidad Educativa Santo Domingo|Santo Domingo|-0.25250|-79.17200|2|Av. Quito y Tsáchila, Santo Domingo
+Unidad Educativa Julio Moreno Espinosa|Santo Domingo|-0.24800|-79.16500|2|Av. Abraham Calazacón, Santo Domingo
+Unidad Educativa Calazacón|Santo Domingo|-0.25750|-79.18100|2|Av. Chone, Santo Domingo
+Unidad Educativa Pio XII|Santo Domingo|-0.25450|-79.17650|2|Centro de Santo Domingo
+Unidad Educativa Eugenio Espejo|Babahoyo|-1.80150|-79.53350|1|Av. Universitaria y 10 de Agosto, Babahoyo
+Unidad Educativa Barreiro|Babahoyo|-1.79450|-79.52900|1|Parroquia Barreiro, Babahoyo
+Unidad Educativa Padre Marcos Benetazzo|Babahoyo|-1.80450|-79.53650|1|Centro de Babahoyo
+Unidad Educativa Nicolás Infante Díaz|Quevedo|-1.02450|-79.46300|1|Av. 7 de Octubre, Quevedo
+Unidad Educativa América|Quevedo|-1.02100|-79.46650|2|Av. Quito, Quevedo
+Unidad Educativa Quevedo|Quevedo|-1.02850|-79.45950|1|Sector San Camilo, Quevedo
+Unidad Educativa Humberto Moreira Márquez|Ventanas|-1.44250|-79.45950|1|Centro de Ventanas, Los Ríos
+Unidad Educativa Diez de Agosto|Vinces|-1.55550|-79.75150|1|Centro de Vinces, Los Ríos
+Unidad Educativa Rubira|Salinas|-2.21850|-80.95400|2|Av. Carlos Espinoza Larrea, Salinas
+Unidad Educativa Muey|Salinas|-2.22850|-80.93550|1|Parroquia José Luis Tamayo (Muey), Salinas
+Unidad Educativa Santa Elena|Santa Elena|-2.22650|-80.85900|2|Centro de Santa Elena
+Unidad Educativa Península de Santa Elena|La Libertad|-2.23350|-80.90550|2|Centro de La Libertad, Santa Elena
+Colegio Bernardo Valdivieso|Loja|-3.99850|-79.20250|2|Calle Bernardo Valdivieso y Rocafuerte, Loja
+Unidad Educativa Beatriz Cueva de Ayora|Loja|-3.99100|-79.20650|2|Av. Emiliano Ortega, Loja
+Unidad Educativa La Dolorosa|Loja|-3.99600|-79.20450|2|Calle José Antonio Eguiguren, Loja
+Unidad Educativa Pío Jaramillo Alvarado|Loja|-4.00850|-79.20400|2|Av. Pío Jaramillo Alvarado, sur de Loja
+Unidad Educativa Emiliano Ortega Espinosa|Catamayo|-3.98850|-79.35850|2|Centro de Catamayo, Loja
+Unidad Educativa Marista Macará|Macará|-4.38050|-79.94250|2|Centro de Macará, Loja
+Unidad Educativa Juan Bautista Vázquez|Azogues|-2.73950|-78.84850|2|Centro de Azogues, Cañar
+Unidad Educativa Roberto Rodas|Azogues|-2.74200|-78.84600|2|Zona urbana de Azogues, Cañar
+Unidad Educativa Ciudad de La Troncal|La Troncal|-2.42350|-79.33950|1|Centro de La Troncal, Cañar
+Unidad Educativa Nacional Tena|Tena|-0.99200|-77.81450|1|Centro de Tena, Napo
+Unidad Educativa San José (Tena)|Tena|-0.99500|-77.81200|1|Zona urbana de Tena, Napo
+Unidad Educativa San Vicente Ferrer|Puyo|-1.48750|-78.00400|2|Centro de Puyo, Pastaza
+Unidad Educativa Primero de Mayo|Puyo|-1.48400|-78.00150|2|Zona urbana de Puyo, Pastaza
+Unidad Educativa Napo|Nueva Loja|0.08550|-76.88400|1|Centro de Nueva Loja, Sucumbíos
+Unidad Educativa Pacífico Cembranos|Nueva Loja|0.08800|-76.88100|1|Zona urbana de Nueva Loja, Sucumbíos
+Unidad Educativa Padre Miguel Gamboa|Francisco de Orellana|-0.46250|-76.98700|1|El Coca, Orellana
+Unidad Educativa Ciudad de Coca|Francisco de Orellana|-0.46550|-76.98400|1|Zona urbana de El Coca, Orellana
+Unidad Educativa Don Bosco (Macas)|Macas|-2.30850|-78.11650|2|Centro de Macas, Morona Santiago
+Unidad Educativa Río Upano|Macas|-2.31100|-78.11400|2|Zona urbana de Macas, Morona Santiago
+Unidad Educativa San Francisco de Zamora|Zamora|-4.06800|-78.95550|2|Centro de Zamora
+Unidad Educativa Madre Bernarda|Zamora|-4.07050|-78.95300|2|Zona urbana de Zamora
+Unidad Educativa Nacional Galápagos|Puerto Ayora|-0.74250|-90.31450|2|Puerto Ayora, Isla Santa Cruz, Galápagos
+Unidad Educativa Alejandro Humboldt|Puerto Baquerizo Moreno|-0.90100|-89.60950|2|Puerto Baquerizo Moreno, San Cristóbal, Galápagos`,v:`Av. Rocafuerte y Calle Ochoa León|Pasaje|-3.3268|-79.8052|1|Calle Bolívar o Av. Quito
+Calle Bolívar entre Municipalidad y Sucre|Pasaje|-3.3259|-79.8061|2|Av. Rocafuerte
+Av. Quito y Juan Montalvo|Pasaje|-3.3246|-79.8086|2|Av. Rocafuerte
+Av. Jubones (Sector Norte)|Pasaje|-3.3198|-79.8058|3|Calle Piedrahíta
+Av. Perimetral Sur|Pasaje|-3.3342|-79.8068|1|Av. Quito por el centro
+Sector El Puente (Av. Quito Oeste)|Pasaje|-3.3285|-79.8105|1|Desvío por calle Machala
+Ciudadela Loma de Franco (Calles Bajas)|Pasaje|-3.3350|-79.7998|1|Ingreso alto por Av. Rocafuerte
+Vía Pasaje–Machala (Sector Buenavista)|Pasaje|-3.3050|-79.8450|2|Autopista Machala–Pasaje
+Vía Pasaje–Casacay (Ribera Río Jubones)|Pasaje|-3.3189|-79.7365|1|Evitar ribera en crecida
+Vía Pasaje–La Peaña|Pasaje|-3.3418|-79.8255|1|Vía alternativa por Buenavista
+Av. 25 de Junio (Entrada Este / Vía Pasaje)|Machala|-3.2618|-79.9465|2|Av. Circunvalación Norte
+Av. 9 de Octubre y Páez (Centro)|Machala|-3.2588|-79.9595|2|Calle Rocafuerte
+Av. Las Palmeras|Machala|-3.2562|-79.9585|2|Av. Arizaga
+Sector Canal El Macho|Machala|-3.2545|-79.9510|1|Vías principales del centro
+Barrio 10 de Agosto|Machala|-3.2645|-79.9565|1|Av. 25 de Junio
+Sector Mercado Mayorista|Machala|-3.2690|-79.9505|1|Av. Edgar Córdova Polo
+Vía Pajonal|Machala|-3.2860|-79.9310|1|Vía Pasaje–Machala
+Av. Bolívar Madero Vargas (Vía Puerto Bolívar)|Machala|-3.2630|-79.9630|2|Av. Alejandro Castro Benítez
+Malecón de Puerto Bolívar|Machala|-3.2665|-79.9675|1|Evitar en pleamar y lluvia fuerte
+Av. Joffre Lima y Centro|Santa Rosa|-3.4490|-79.9590|2|Av. Sixto Durán Ballén
+Av. Sixto Durán Ballén (Sur)|Santa Rosa|-3.4530|-79.9650|2|Av. Joffre Lima
+Vía a Puerto Jelí|Santa Rosa|-3.4190|-79.9560|1|Evitar en marea alta
+Av. de la República (Centro)|Huaquillas|-3.4770|-80.2320|1|Av. Hualtaco
+Sector Canal Internacional|Huaquillas|-3.4750|-80.2290|1|Vía Panamericana Sur
+Av. Raúl Frías Aguirre|Arenillas|-3.5510|-80.0700|2|Vía E25
+Calle José Moncada Sánchez|Arenillas|-3.5530|-80.0740|2|Av. Raúl Frías Aguirre
+Av. del Ejército (Centro)|El Guabo|-3.2340|-79.8330|2|Vía Panamericana E25
+Vía El Guabo–Barbones|El Guabo|-3.3100|-79.8950|1|Vía a Tendales
+Av. Independencia (Zona de Ladera)|Piñas|-3.6840|-79.6830|2|Vía Portovelo–Piñas
+Av. Ángel Salvador Ochoa|Piñas|-3.6815|-79.6810|2|Av. Independencia
+Calle Colón y Centro Histórico (Pendiente)|Zaruma|-3.6915|-79.6125|2|Vía a Malvas
+Av. El Oro (Portovelo)|Portovelo|-3.7170|-79.6170|2|Vía Portovelo–Zaruma
+Calle Bolívar (Paccha)|Atahualpa|-3.5910|-79.6675|2|Vía Paccha–Zaruma
+Av. 23 de Febrero (Balsas)|Balsas|-3.7660|-79.8150|2|Vía Balsas–Marcabelí
+Calle Principal Chilla|Chilla|-3.4615|-79.5890|2|Vía Chilla–Pasaje
+Av. del Ejército (La Victoria)|Las Lajas|-3.7850|-80.0620|2|Vía Las Lajas–Arenillas
+Av. Panamericana (Marcabelí)|Marcabelí|-3.7870|-79.9190|2|Vía Marcabelí–Balsas
+Av. 9 de Octubre y Malecón Simón Bolívar|Guayaquil|-2.1920|-79.8800|1|Av. Quito
+Av. Quito y Gómez Rendón|Guayaquil|-2.2035|-79.8920|1|Av. Machala
+Av. Víctor Emilio Estrada (Urdesa)|Guayaquil|-2.1640|-79.8975|1|Av. Las Aguas
+Av. Juan Tanca Marengo|Guayaquil|-2.1425|-79.9085|2|Av. Francisco de Orellana
+Av. Francisco de Orellana|Guayaquil|-2.1550|-79.8920|2|Av. de las Américas
+Av. de las Américas (Sector Aeropuerto)|Guayaquil|-2.1620|-79.8880|2|Av. Pedro Menéndez Gilbert
+Vía a la Costa (Km 5 – Km 14)|Guayaquil|-2.1592|-79.9278|2|Vía Perimetral
+Av. 25 de Julio (Sur / Guasmo)|Guayaquil|-2.2260|-79.8940|1|Av. Domingo Comín
+Av. Samborondón (La Puntilla)|Samborondón|-2.1380|-79.8650|2|Puente Alterno Norte
+Av. León Febres Cordero (La Aurora)|Samborondón|-2.0750|-79.8660|2|Vía a Salitre
+Av. Nicolás Lapentti|Durán|-2.1745|-79.8350|1|Av. Samuel Cisneros
+Av. Abel Gilbert (El Recreo)|Durán|-2.1690|-79.8295|1|Av. Nicolás Lapentti
+Av. 17 de Septiembre (Centro)|Milagro|-2.1350|-79.5930|1|Av. Cristóbal Colón
+Av. Vicente Piedrahíta|Daule|-1.8655|-79.9780|1|Vía Perimetral Daule
+Av. Jaime Roldós Aguilera (Malecón)|General Villamil Playas|-2.6310|-80.3885|1|Av. Paquisha
+Av. Amazonas y Naciones Unidas (La Carolina)|Quito|-0.1755|-78.4840|2|Av. 6 de Diciembre
+Av. 6 de Diciembre|Quito|-0.1800|-78.4810|2|Av. Eloy Alfaro
+Av. Mariscal Sucre (Occidental / El Tejar)|Quito|-0.2170|-78.5220|1|Av. América
+Av. Maldonado (Villaflora / Sur)|Quito|-0.2445|-78.5185|1|Av. Pedro Vicente Maldonado alta
+Av. Cóndor Ñan (Quitumbe)|Quito|-0.2910|-78.5480|1|Av. Mariscal Sucre Sur
+Av. Simón Bolívar (Tramo Oriental)|Quito|-0.2200|-78.4850|2|Av. Velasco Ibarra
+Autopista General Rumiñahui|Quito|-0.2650|-78.4750|2|Vía Intervalles
+Av. General Enríquez|Sangolquí|-0.3340|-78.4480|2|Av. Luis Cordero
+Av. Natalia Jarrín (Cayambe)|Cayambe|0.0420|-78.1445|2|Panamericana E35
+Av. Amazonas (Machachi)|Machachi|-0.5105|-78.5665|2|Panamericana Sur E35
+Av. Remigio Crespo Toral|Cuenca|-2.9010|-79.0120|2|Av. Fray Vicente Solano
+Av. de las Américas (Sector Feria Libre)|Cuenca|-2.8940|-79.0180|2|Av. Ordóñez Lasso
+Av. Huayna Cápac y Calle Larga|Cuenca|-2.9005|-79.0015|2|Av. 12 de Abril
+Av. Ordóñez Lasso|Cuenca|-2.8875|-79.0195|2|Av. Don Bosco
+Vía Cuenca–Molleturo–El Cajas|Cuenca|-2.8650|-79.1200|1|Consultar estado vial por neblina/derrumbes
+Av. Jaime Roldós (Gualaceo)|Gualaceo|-2.8905|-78.7795|2|Vía Gualaceo–Cuenca
+Av. Ignacio Parra (Paute)|Paute|-2.7790|-78.7620|2|Vía Paute–Descanso
+Av. 24 de Mayo y Bolívar|Azogues|-2.7395|-78.8485|2|Autopista Cuenca–Azogues
+Av. 25 de Agosto (La Troncal)|La Troncal|-2.4235|-79.3395|1|Vía Cochancay–El Triunfo
+Av. Cevallos y Lalama (Centro)|Ambato|-1.2412|-78.6285|2|Av. Bolívar
+Av. Los Chasquis (Huachi)|Ambato|-1.2530|-78.6340|2|Av. Atahualpa
+Av. Amazonas (Baños)|Baños de Agua Santa|-1.3965|-78.4235|2|Vía Baños–Puyo (vigilar deslaves)
+Av. Daniel León Borja|Riobamba|-1.6650|-78.6580|2|Av. Canónigo Ramos
+Av. Miguel Ángel León y Primera Constituyente|Riobamba|-1.6725|-78.6485|2|Calle Veloz
+Av. Amazonas y Sánchez de Orellana|Latacunga|-0.9345|-78.6155|2|Av. Rumiñahui
+Av. Guayaquil y Convención de 1884|Guaranda|-1.5920|-79.0010|2|Av. Elisa Mariño
+Av. Mariano Acosta y Teodoro Gómez|Ibarra|0.3485|-78.1195|2|Av. El Retorno
+Av. Atahualpa y Camilo Ponce|Ibarra|0.3540|-78.1240|2|Anillo Vial
+Av. Abdón Calderón y Bolívar|Otavalo|0.2345|-78.2610|2|Panamericana Norte E35
+Av. Coral y Bolívar|Tulcán|0.8120|-77.7170|2|Av. Veintimilla
+Av. Reales Tamarindos|Portoviejo|-1.0575|-80.4590|1|Av. Manabí
+Av. Manabí y Urbina|Portoviejo|-1.0490|-80.4565|2|Av. Olímpica
+Av. 4 de Noviembre y Calle 13|Manta|-0.9530|-80.7220|1|Av. Flavio Reyes
+Av. Malecón Jaime Chávez Gutiérrez|Manta|-0.9465|-80.7250|1|Av. Circunvalación
+Av. Carlos Alberto Aray|Chone|-0.6835|-80.1005|1|Paso Lateral de Chone
+Malecón Alberto Santos|Bahía de Caráquez|-0.6015|-80.4235|1|Av. Bolívar
+Calle 9 de Julio (Montecristi)|Montecristi|-1.0465|-80.6585|2|Vía Manta–Portoviejo
+Av. Alejo Lascano (Jipijapa)|Jipijapa|-1.3485|-80.5785|2|Vía E482
+Av. Chone (El Carmen)|El Carmen|-0.2735|-79.4615|2|Vía Santo Domingo–El Carmen
+Av. Libertad y Malecón|Esmeraldas|0.9615|-79.6530|1|Av. Kennedy
+Av. Pedro Vicente Maldonado (Las Palmas)|Esmeraldas|0.9675|-79.6515|2|Vía Atacames
+Malecón de Atacames|Atacames|0.8685|-79.8445|1|Vía E15
+Av. Quito y Tsáchila|Santo Domingo|-0.2525|-79.1720|2|Av. Abraham Calazacón
+Av. Chone y Bypass|Santo Domingo|-0.2575|-79.1810|1|Anillo Vial
+Av. Universitaria y Malecón 9 de Octubre|Babahoyo|-1.8015|-79.5335|1|Bypass Babahoyo
+Av. 7 de Octubre y Bolívar|Quevedo|-1.0245|-79.4630|1|Anillo Vial Quevedo
+Av. Carlos Espinoza Larrea|Salinas|-2.2185|-80.9540|2|Malecón de Salinas
+Av. Guayaquil (Santa Elena)|Santa Elena|-2.2265|-80.8590|2|Vía Ruta del Spondylus
+Av. 9 de Octubre (Centro)|La Libertad|-2.2335|-80.9055|2|Av. Eleodoro Solórzano
+Av. Universitaria y Bernardo Valdivieso|Loja|-3.9985|-79.2025|2|Av. Emiliano Ortega
+Av. Pío Jaramillo Alvarado (Sur)|Loja|-4.0085|-79.2040|1|Av. Occidental de Paso
+Av. Isidro Ayora (Catamayo)|Catamayo|-3.9885|-79.3585|2|Vía Loja–Catamayo
+Av. 15 de Noviembre (Malecón)|Tena|-0.9920|-77.8145|1|Paso Lateral Tena
+Av. Ceslao Marín|Puyo|-1.4875|-78.0040|2|Av. Alberto Zambrano
+Av. Quito y Colombia|Nueva Loja|0.0855|-76.8840|1|Vía Aguarico
+Av. Alejandro Labaka y Malecón|Francisco de Orellana|-0.4625|-76.9870|1|Vía Loreto
+Av. Amazonas y 24 de Mayo|Macas|-2.3085|-78.1165|2|Av. Simón Bolívar
+Av. Alonso de Mercadillo|Zamora|-4.0680|-78.9555|2|Vía Loja–Zamora
+Av. Charles Darwin|Puerto Ayora|-0.7425|-90.3145|2|Av. Baltra
+Malecón Charles Binford|Puerto Baquerizo Moreno|-0.9010|-89.6095|2|Av. Alsacio Northia`,p:`General Villamil Playas|Guayas|-2.6300|-80.3900|1|Oleaje moderado
 Posorja|Guayas|-2.7100|-80.2400|1|Estuario con corrientes
 Salinas (Chipipe)|Santa Elena|-2.2150|-80.9560|0|Oleaje suave
 Ballenita|Santa Elena|-2.2000|-80.8600|1|Oleaje moderado
@@ -1076,46 +1460,79 @@ Mariscos de Atacames|Atacames, Esmeraldas|0.8690|-79.8460|Encocado de pescado y 
 Malecón de Salinas|Salinas, Santa Elena|-2.2160|-80.9570|Ceviche y arroz marinero|Mejor al mediodía; sin lluvia en la costa seca.
 Baños de Agua Santa|Baños, Tungurahua|-1.3960|-78.4240|Melcocha y cuy asado|Lleve impermeable; el clima cambia rápido.
 Tena (comedores del malecón)|Tena, Napo|-0.9930|-77.8130|Maito de tilapia|Lleve repelente y ropa ligera impermeable.
-Puerto Ayora (Kiosko)|Santa Cruz, Galápagos|-0.7440|-90.3130|Pescado fresco y langosta|Clima templado; lleve protector solar.`,c:`Santa Rosa|-3.4500|-79.9600
+Puerto Ayora (Kiosko)|Santa Cruz, Galápagos|-0.7440|-90.3130|Pescado fresco y langosta|Clima templado; lleve protector solar.`,c:`Pasaje|-3.3256|-79.8069
+Machala|-3.2581|-79.9554
+Santa Rosa|-3.4488|-79.9595
 Huaquillas|-3.4767|-80.2306
-El Guabo|-3.2333|-79.8333
+Arenillas|-3.55|-80.07
+El Guabo|-3.234|-79.834
 Piñas|-3.6833|-79.6833
-Zaruma|-3.6833|-79.6167
-Daule|-1.8667|-79.9778
-Durán|-2.1700|-79.8333
-Samborondón|-1.9628|-79.7289
-Milagro|-2.1344|-79.5940
+Zaruma|-3.6915|-79.6125
+Portovelo|-3.717|-79.617
+Atahualpa|-3.591|-79.6675
+Balsas|-3.766|-79.815
+Chilla|-3.4615|-79.589
+Las Lajas|-3.785|-80.062
+Marcabelí|-3.787|-79.919
+Guayaquil|-2.1894|-79.8891
+Quito|-0.1807|-78.4678
+Cuenca|-2.9001|-79.0059
+Ambato|-1.2417|-78.6197
+Portoviejo|-1.0546|-80.4545
+Manta|-0.9677|-80.7089
+Loja|-3.9931|-79.2042
+Esmeraldas|0.9592|-79.654
+Santo Domingo|-0.253|-79.1754
+Riobamba|-1.6636|-78.6546
+Ibarra|0.3517|-78.1223
 Babahoyo|-1.8022|-79.5344
 Quevedo|-1.0225|-79.4604
-Portoviejo|-1.0546|-80.4545
-Chone|-0.6833|-80.1000
-Bahía de Caráquez|-0.6000|-80.4167
+Durán|-2.17|-79.8333
+Samborondón|-1.9628|-79.7289
+Daule|-1.8667|-79.9778
+Milagro|-2.1344|-79.594
+General Villamil Playas|-2.63|-80.39
+Salinas|-2.2167|-80.9667
+Santa Elena|-2.2267|-80.8583
+La Libertad|-2.2333|-80.9
+Latacunga|-0.9333|-78.6167
+Pujilí|-0.9575|-78.696
+Salcedo|-1.0455|-78.5905
+Baños de Agua Santa|-1.3964|-78.4247
+Pelileo|-1.3305|-78.5425
+Guano|-1.6075|-78.6435
+Tulcán|0.8119|-77.7173
+Otavalo|0.2342|-78.2614
+Cotacachi|0.3015|-78.264
+Atuntaqui|0.3335|-78.2145
+Cayambe|0.0417|-78.145
+Sangolquí|-0.3333|-78.45
+Machachi|-0.5105|-78.5665
+Guaranda|-1.5917|-79.0014
+Azogues|-2.7397|-78.8486
+La Troncal|-2.4235|-79.3395
+Gualaceo|-2.89|-78.78
+Paute|-2.779|-78.762
+Chone|-0.6833|-80.1
+Bahía de Caráquez|-0.6|-80.4167
+Montecristi|-1.0465|-80.6585
+Jipijapa|-1.3485|-80.5785
+El Carmen|-0.2735|-79.4615
+Puerto López|-1.5567|-80.8081
 Atacames|0.8667|-79.8333
 Quinindé|0.3167|-79.4667
-Santo Domingo|-0.2530|-79.1754
-Cayambe|0.0417|-78.1450
-Sangolquí|-0.3333|-78.4500
-Ambato|-1.2417|-78.6197
-Latacunga|-0.9333|-78.6167
-Riobamba|-1.6636|-78.6546
-Guaranda|-1.5917|-79.0014
-Gualaceo|-2.8900|-78.7800
-Azogues|-2.7397|-78.8486
+Ventanas|-1.4425|-79.4595
+Vinces|-1.5555|-79.7515
 Catamayo|-3.9889|-79.3583
-Zamora|-4.0692|-78.9567
-Macas|-2.3087|-78.1167
-Puyo|-1.4867|-78.0033
+Macará|-4.3805|-79.9425
 Tena|-0.9933|-77.8133
+Puyo|-1.4867|-78.0033
 Nueva Loja|0.0847|-76.8827
 Francisco de Orellana|-0.4623|-76.9872
-Tulcán|0.8119|-77.7173
-Ibarra|0.3517|-78.1223
-Otavalo|0.2342|-78.2614
-Santa Elena|-2.2267|-80.8583
-Salinas|-2.2167|-80.9667
-La Libertad|-2.2333|-80.9000
-Puerto Baquerizo Moreno|-0.9000|-89.6000
-Puerto Ayora|-0.7433|-90.3133`,f:`Santa Rosa|Av. Panamericana;Barrio Bellavista;Puerto Jelí
+Macas|-2.3087|-78.1167
+Zamora|-4.0692|-78.9567
+Puerto Ayora|-0.7433|-90.3133
+Puerto Baquerizo Moreno|-0.9|-89.6`,f:`Santa Rosa|Av. Panamericana;Barrio Bellavista;Puerto Jelí
 Huaquillas|Av. Circunvalación;Zona fronteriza;Barrios bajos cerca del Zarumilla
 El Guabo|Barbones;Río Bonito;Zona baja de Tendales
 Piñas|Quebradas del centro;Vía a Saracay;Sectores en ladera
@@ -1138,61 +1555,142 @@ Cuenca|Av. Loja;Riberas del Tomebamba;Barrios bajos del Machángara
 Loja|Av. Pío Jaramillo;Riberas del Malacatos;Quebradas del centro
 Ambato|Riberas del Río Ambato;Quebradas urbanas;Av. Los Chasquis
 Riobamba|Quebradas del norte;Av. Daniel León Borja;Riberas del Chibunga
-Santo Domingo|Av. Quito;Riberas del Río Toachi;Zona del Río Pove`,g:`Toronto|Canadá|A|43.6532|-79.3832
+Santo Domingo|Av. Quito;Riberas del Río Toachi;Zona del Río Pove`,g:`Nueva York|Estados Unidos|A|40.7128|-74.0060
 Los Ángeles|Estados Unidos|A|34.0522|-118.2437
 Chicago|Estados Unidos|A|41.8781|-87.6298
 Miami|Estados Unidos|A|25.7617|-80.1918
+Houston|Estados Unidos|A|29.7604|-95.3698
+San Francisco|Estados Unidos|A|37.7749|-122.4194
 Washington D. C.|Estados Unidos|A|38.9072|-77.0369
-La Habana|Cuba|A|23.1136|-82.3666
-Ciudad de Panamá|Panamá|A|8.9824|-79.5199
+Boston|Estados Unidos|A|42.3601|-71.0589
+Seattle|Estados Unidos|A|47.6062|-122.3321
+Toronto|Canadá|A|43.6532|-79.3832
+Montreal|Canadá|A|45.5017|-73.5673
+Vancouver|Canadá|A|49.2827|-123.1207
+Ciudad de México|México|A|19.4326|-99.1332
+Guadalajara|México|A|20.6597|-103.3496
+Monterrey|México|A|25.6866|-100.3161
+Cancún|México|A|21.1619|-86.8515
+Ciudad de Guatemala|Guatemala|A|14.6349|-90.5069
+San Salvador|El Salvador|A|13.6929|-89.2182
+Tegucigalpa|Honduras|A|14.0723|-87.1921
+Managua|Nicaragua|A|12.1150|-86.2362
 San José|Costa Rica|A|9.9281|-84.0907
+Ciudad de Panamá|Panamá|A|8.9824|-79.5199
+La Habana|Cuba|A|23.1136|-82.3666
+Santo Domingo|República Dominicana|A|18.4861|-69.9312
+San Juan|Puerto Rico|A|18.4655|-66.1057
+Bogotá|Colombia|A|4.7110|-74.0721
+Medellín|Colombia|A|6.2442|-75.5812
+Cali|Colombia|A|3.4516|-76.5320
+Cartagena|Colombia|A|10.3910|-75.4794
+Barranquilla|Colombia|A|10.9685|-74.7813
 Caracas|Venezuela|A|10.4806|-66.9036
+Maracaibo|Venezuela|A|10.6666|-71.6125
+Lima|Perú|A|-12.0464|-77.0428
+Cusco|Perú|A|-13.5320|-71.9675
+Arequipa|Perú|A|-16.4090|-71.5375
+Tumbes|Perú|A|-3.5669|-80.4515
+Piura|Perú|A|-5.1945|-80.6328
+La Paz|Bolivia|A|-16.4897|-68.1193
+Santa Cruz de la Sierra|Bolivia|A|-17.7833|-63.1821
 Santiago|Chile|A|-33.4489|-70.6693
+Valparaíso|Chile|A|-33.0472|-71.6127
 Buenos Aires|Argentina|A|-34.6037|-58.3816
+Córdoba|Argentina|A|-31.4201|-64.1888
+Montevideo|Uruguay|A|-34.9011|-56.1645
+Asunción|Paraguay|A|-25.2637|-57.5759
 São Paulo|Brasil|A|-23.5505|-46.6333
 Río de Janeiro|Brasil|A|-22.9068|-43.1729
-Montevideo|Uruguay|A|-34.9011|-56.1645
-La Paz|Bolivia|A|-16.4897|-68.1193
+Brasilia|Brasil|A|-15.7975|-47.8919
+Madrid|España|E|40.4168|-3.7038
+Barcelona|España|E|41.3874|2.1686
+Valencia|España|E|39.4699|-0.3763
+Sevilla|España|E|37.3891|-5.9845
 París|Francia|E|48.8566|2.3522
+Lyon|Francia|E|45.7640|4.8357
+Marsella|Francia|E|43.2965|5.3698
 Londres|Reino Unido|E|51.5074|-0.1278
-Roma|Italia|E|41.9028|12.4964
-Berlín|Alemania|E|52.5200|13.4050
-Lisboa|Portugal|E|38.7223|-9.1393
-Ámsterdam|Países Bajos|E|52.3676|4.9041
-Moscú|Rusia|E|55.7558|37.6173
-Estambul|Turquía|E|41.0082|28.9784
-Atenas|Grecia|E|37.9838|23.7275
-Viena|Austria|E|48.2082|16.3738
-Estocolmo|Suecia|E|59.3293|18.0686
+Mánchester|Reino Unido|E|53.4808|-2.2426
+Edimburgo|Reino Unido|E|55.9533|-3.1883
 Dublín|Irlanda|E|53.3498|-6.2603
-Barcelona|España|E|41.3851|2.1734
+Roma|Italia|E|41.9028|12.4964
+Milán|Italia|E|45.4642|9.1900
+Nápoles|Italia|E|40.8518|14.2681
+Venecia|Italia|E|45.4408|12.3155
+Berlín|Alemania|E|52.5200|13.4050
+Múnich|Alemania|E|48.1351|11.5820
+Fráncfort|Alemania|E|50.1109|8.6821
+Lisboa|Portugal|E|38.7223|-9.1393
+Oporto|Portugal|E|41.1579|-8.6291
+Ámsterdam|Países Bajos|E|52.3676|4.9041
+Bruselas|Bélgica|E|50.8503|4.3517
+Zúrich|Suiza|E|47.3769|8.5417
+Ginebra|Suiza|E|46.2044|6.1432
+Viena|Austria|E|48.2082|16.3738
+Praga|República Checa|E|50.0755|14.4378
+Varsovia|Polonia|E|52.2297|21.0122
+Budapest|Hungría|E|47.4979|19.0402
+Atenas|Grecia|E|37.9838|23.7275
+Estambul|Turquía|E|41.0082|28.9784
+Estocolmo|Suecia|E|59.3293|18.0686
+Oslo|Noruega|E|59.9139|10.7522
+Copenhague|Dinamarca|E|55.6761|12.5683
+Helsinki|Finlandia|E|60.1699|24.9384
+Moscú|Rusia|E|55.7558|37.6173
 Tokio|Japón|S|35.6762|139.6503
+Osaka|Japón|S|34.6937|135.5023
+Kioto|Japón|S|35.0116|135.7681
+Seúl|Corea del Sur|S|37.5665|126.9780
+Busan|Corea del Sur|S|35.1796|129.0756
 Pekín|China|S|39.9042|116.4074
 Shanghái|China|S|31.2304|121.4737
-Seúl|Corea del Sur|S|37.5665|126.9780
+Hong Kong|China|S|22.3193|114.1694
+Taipéi|Taiwán|S|25.0330|121.5654
 Bangkok|Tailandia|S|13.7563|100.5018
 Singapur|Singapur|S|1.3521|103.8198
+Kuala Lumpur|Malasia|S|3.1390|101.6869
+Yakarta|Indonesia|S|-6.2088|106.8456
+Bali (Denpasar)|Indonesia|S|-8.6705|115.2126
+Manila|Filipinas|S|14.5995|120.9842
+Hanói|Vietnam|S|21.0278|105.8342
+Ciudad Ho Chi Minh|Vietnam|S|10.8231|106.6297
 Nueva Delhi|India|S|28.6139|77.2090
 Bombay|India|S|19.0760|72.8777
+Bangalore|India|S|12.9716|77.5946
+Karachi|Pakistán|S|24.8607|67.0011
+Daca|Bangladés|S|23.8103|90.4125
+Katmandú|Nepal|S|27.7172|85.3240
 Dubái|Emiratos Árabes Unidos|S|25.2048|55.2708
-Yakarta|Indonesia|S|-6.2088|106.8456
-Manila|Filipinas|S|14.5995|120.9842
+Abu Dabi|Emiratos Árabes Unidos|S|24.4539|54.3773
 Riad|Arabia Saudita|S|24.7136|46.6753
-Hanói|Vietnam|S|21.0278|105.8342
+Doha|Catar|S|25.2854|51.5310
+Teherán|Irán|S|35.6892|51.3890
+Tel Aviv|Israel|S|32.0853|34.7818
+Almaty|Kazajistán|S|43.2220|76.8512
 Sídney|Australia|O|-33.8688|151.2093
 Melbourne|Australia|O|-37.8136|144.9631
+Brisbane|Australia|O|-27.4705|153.0260
 Perth|Australia|O|-31.9505|115.8605
 Auckland|Nueva Zelanda|O|-36.8485|174.7633
+Wellington|Nueva Zelanda|O|-41.2865|174.7762
 Suva|Fiyi|O|-18.1248|178.4501
 El Cairo|Egipto|O|30.0444|31.2357
-Lagos|Nigeria|O|6.5244|3.3792
-Johannesburgo|Sudáfrica|O|-26.2041|28.0473
-Ciudad del Cabo|Sudáfrica|O|-33.9249|18.4241
-Nairobi|Kenia|O|-1.2921|36.8219
+Alejandría|Egipto|O|31.2001|29.9187
 Casablanca|Marruecos|O|33.5731|-7.5898
-Adís Abeba|Etiopía|O|9.0320|38.7469
+Marrakech|Marruecos|O|31.6295|-7.9811
+Túnez|Túnez|O|36.8065|10.1815
+Argel|Argelia|O|36.7538|3.0588
+Lagos|Nigeria|O|6.5244|3.3792
+Abuya|Nigeria|O|9.0765|7.3986
 Acra|Ghana|O|5.6037|-0.1870
-Dakar|Senegal|O|14.7167|-17.4677`};</script>
+Dakar|Senegal|O|14.7167|-17.4677
+Nairobi|Kenia|O|-1.2921|36.8219
+Adís Abeba|Etiopía|O|9.0320|38.7469
+Dar es-Salam|Tanzania|O|-6.7924|39.2083
+Kampala|Uganda|O|0.3476|32.5825
+Johannesburgo|Sudáfrica|O|-26.2041|28.0473
+Ciudad del Cabo|Sudáfrica|O|-33.9249|18.4241`};</script>
 <style>
 /* NimboSignal · pulido visual (solo decoración) */
 body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -1646,6 +2144,83 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
   </div>
 
   <!-- CABECERA MÓVIL COMPACTA -->
+  
+  <script id="nsWelcomeBootstrap">
+    (function() {
+      function dismissWelcome() {
+        var ov = document.getElementById('welcomeOverlay');
+        if (!ov) return;
+        ov.classList.add('closing');
+        setTimeout(function() {
+          ov.classList.add('hidden');
+          ov.classList.remove('closing');
+          ov.style.display = 'none';
+        }, 240);
+      }
+
+      window.nsEnsureGlobalReady = function() {
+        try {
+          if (typeof window.renderGlobalGrid === 'function') {
+            window.renderGlobalGrid();
+          }
+          var titleEl = document.getElementById('globalResultTitle');
+          if (titleEl && (!window.NS_LASTG || titleEl.textContent.indexOf('lista') !== -1)) {
+            if (typeof window.fetchGlobalByCoords === 'function') {
+              window.fetchGlobalByCoords('Madrid, España', 40.4168, -3.7038);
+            }
+          }
+        } catch (err) {
+          console.warn('Global init deferred:', err);
+        }
+      };
+
+      window.switchRegionMode = function(mode) {
+        var targetId = (mode === 'global') ? 'sec-global' : 'sec-veredicto';
+        if (typeof window.showSection === 'function') {
+          window.showSection(targetId);
+        } else {
+          document.querySelectorAll('.view-section').forEach(function(sec) {
+            sec.classList.toggle('active', sec.id === targetId);
+          });
+        }
+        var ecBtn = document.getElementById('regEcuadorBtn');
+        var glBtn = document.getElementById('regGlobalBtn');
+        if (ecBtn) ecBtn.classList.toggle('active', mode !== 'global');
+        if (glBtn) glBtn.classList.toggle('active', mode === 'global');
+        if (mode === 'global') {
+          window.nsEnsureGlobalReady();
+          setTimeout(window.nsEnsureGlobalReady, 180);
+        }
+      };
+
+      window.chooseStartMode = function(mode) {
+        dismissWelcome();
+        window.switchRegionMode(mode);
+      };
+
+      window.openWelcomeChooser = function() {
+        var ov = document.getElementById('welcomeOverlay');
+        if (!ov) return;
+        ov.style.display = 'flex';
+        ov.classList.remove('closing', 'hidden');
+      };
+
+      window.nsLoadLocalPlanVideo = function(input) {
+        var file = input && input.files && input.files[0];
+        if (!file) return;
+        var vid = document.getElementById('nsPlanPromoVideo');
+        var fb = document.getElementById('nsPlanVideoFallback');
+        if (vid) {
+          vid.src = URL.createObjectURL(file);
+          vid.load();
+          vid.play().catch(function(){});
+        }
+        if (fb) fb.classList.remove('show');
+      };
+    })();
+  </script>
+
+
   <header>
     <div class="header-left">
       <button class="icon-square-btn" onclick="openMobileDrawer()" aria-label="Abrir menú">
@@ -1778,8 +2353,7 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
   <!-- CONTENEDOR PRINCIPAL MÓVIL -->
   <main class="container">
 
-
-    <!-- 1. VEREDICTO ECUADOR -->
+      <!-- 1. VEREDICTO ECUADOR -->
     <section id="sec-veredicto" class="view-section active">
       <div class="section-head">
         <h2>
@@ -1865,6 +2439,56 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
             </div>
           </div>
 
+          <!-- 2 GRÁFICAS ESTADÍSTICAS EN VIVO (PRECIPITACIÓN/CAUDAL Y TEMPERATURA/PROBABILIDAD 24H) -->
+          <div class="ns-charts-grid" id="nsLiveChartsGrid">
+            <div class="ns-chart-card">
+              <div class="ns-chart-head">
+                <div>
+                  <div class="ns-chart-title">
+                    <svg class="ico" style="color:var(--cyan);" viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                    Gráfica 1: Lluvia (mm) y Saturación / Caudal (24 h)
+                  </div>
+                  <div class="ns-chart-sub" id="nsChart1Sub">Pronóstico horario en vivo • Próximas 24 horas</div>
+                </div>
+                <span class="badge badge-cyan" id="nsChart1PeakBadge">Pico: -- mm</span>
+              </div>
+              <div class="ns-chart-svg-wrap">
+                <svg id="nsChartRainSvg" class="ns-chart-svg" viewBox="0 0 460 185" role="img" aria-label="Gráfica de precipitación horaria y nivel de saturación"></svg>
+              </div>
+              <div class="ns-chart-legend">
+                <div class="ns-chart-keys">
+                  <span class="ns-chart-key"><i class="ns-chart-dot" style="background:#38bdf8;"></i> Lluvia (mm/h)</span>
+                  <span class="ns-chart-key"><i class="ns-chart-dot" style="background:#f59e0b;"></i> Índice saturación (%)</span>
+                </div>
+                <span class="ns-chart-readout" id="nsChart1Readout">Toca o pasa sobre una barra</span>
+              </div>
+            </div>
+
+            <div class="ns-chart-card">
+              <div class="ns-chart-head">
+                <div>
+                  <div class="ns-chart-title">
+                    <svg class="ico" style="color:var(--teal);" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    Gráfica 2: Temperatura (°C) y Probabilidad de Lluvia (24 h)
+                  </div>
+                  <div class="ns-chart-sub" id="nsChart2Sub">Evolución térmica y riesgo de precipitación</div>
+                </div>
+                <span class="badge badge-teal" id="nsChart2RangeBadge">--° / --°</span>
+              </div>
+              <div class="ns-chart-svg-wrap">
+                <svg id="nsChartTempSvg" class="ns-chart-svg" viewBox="0 0 460 185" role="img" aria-label="Gráfica de temperatura y probabilidad de lluvia"></svg>
+              </div>
+              <div class="ns-chart-legend">
+                <div class="ns-chart-keys">
+                  <span class="ns-chart-key"><i class="ns-chart-dot" style="background:#3e9670;"></i> Temperatura (°C)</span>
+                  <span class="ns-chart-key"><i class="ns-chart-dot" style="background:#4d96b8;"></i> Prob. lluvia (%)</span>
+                </div>
+                <span class="ns-chart-readout" id="nsChart2Readout">Curva térmica 24 h</span>
+              </div>
+            </div>
+          </div>
+
+
           
           <!-- VENTANA SECA INTELIGENTE (EXCLUSIVO PLAN PRO PREMIUM) -->
           <div class="ns-pro-box" id="nsDryWinBox">
@@ -1912,7 +2536,7 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
       </div>
     </section>
 
-    <!-- 2. CLIMA GLOBAL -->
+      <!-- 2. CLIMA GLOBAL -->
     <section id="sec-pronostico" class="view-section">
         <div class="section-head">
           <div>
@@ -1971,7 +2595,7 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
       </div>
     </section>
 
-    <!-- 3. MAPA INTERACTIVO -->
+      <!-- 3. MAPA INTERACTIVO -->
     <section id="sec-mapa" class="view-section">
       <div class="section-head">
         <h2>
@@ -2055,7 +2679,7 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
       </div>
     </section>
 
-    <!-- 4. EL FENÓMENO DEL NIÑO -->
+      <!-- 4. EL FENÓMENO DEL NIÑO -->
     <section id="sec-elnino" class="view-section">
       <div class="section-head">
         <h2>
@@ -2136,7 +2760,7 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
       </div>
     </section>
 
-    <!-- 5. COLEGIOS -->
+      <!-- 5. COLEGIOS -->
     <section id="sec-colegios" class="view-section">
         <div class="section-head">
           <div>
@@ -2156,7 +2780,20 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
         <div class="ns-grid" id="nsCole"></div>
       </section>
 
-    <!-- 6. PASAJE Y RUTAS -->
+      <section id="sec-calles" class="view-section">
+<div class="section-head"><div><h2>Calles y Vías: Estado en Vivo por Ciudad</h2><p>Calles y avenidas con su tramo de referencia, evaluadas con la lluvia en vivo (Open-Meteo) de sus coordenadas y con los reportes ciudadanos de las últimas 3 horas. Coordenadas referenciales.</p></div></div>
+<div class="ns-live nsLive"></div>
+<div class="ns-card"><h3>Buscador de Calles Inundadas y Estado de Vías</h3>
+<div class="ns-row"><select class="ns-in" id="cyCity" style="max-width:220px" onchange="NS.cy.man=1;NS.cy.go()" aria-label="Ciudad"></select><input class="ns-in" id="nsVq" style="flex:1;min-width:200px" placeholder="Buscar calle o avenida (Rocafuerte, 25 de Junio, Amazonas…)" oninput="NS.cy.r()"><button class="ns-chip on" onclick="NS.cy.go(1)">Actualizar datos en vivo</button></div>
+<div class="ns-row"><select class="ns-in" id="nsSim" style="max-width:300px" onchange="NS.sm(this.value)"><option value="">Escenario (mapa y turismo): condición en vivo</option><option value="0">Escenario: sin lluvia</option><option value="1">Escenario: lluvia moderada</option><option value="2">Escenario: lluvia intensa (El Niño)</option></select></div>
+<div class="ns-row" id="nsVf"></div><div class="ns-live" id="cySum">Consultando…</div></div>
+<div class="ns-grid" id="nsVias"></div>
+<div class="ns-card"><h3>Reportes ciudadanos de inundación</h3><p>Inicia sesión y reporta el estado real de una calle; los últimos reportes se muestran a todos y verifican el estado de las calles de arriba.</p>
+<div class="ns-row"><select class="ns-in" id="nsRc" style="flex:1;min-width:180px"></select><select class="ns-in" id="nsRe" style="max-width:190px"><option value="inundada">Inundada / Cerrada</option><option value="precaucion">Precaución / Agua acumulada</option><option value="transitable">Transitable</option></select></div>
+<div class="ns-row"><input class="ns-in" id="nsRt" maxlength="280" style="flex:1;min-width:200px" placeholder="Detalle breve (máx. 280 caracteres)"><button class="ns-chip on" onclick="NS.sendRep()">Enviar reporte</button></div><p id="nsRm"></p><div id="nsReps"></div></div>
+</section>
+
+      <!-- 6. PASAJE Y RUTAS -->
     <section id="sec-pasaje" class="view-section">
       <div class="section-head">
         <h2>
@@ -2194,8 +2831,58 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
       </div>
     </section>
 
-    <!-- 7. RÍOS Y BALNEARIOS -->
-    <!-- 8. RECOMENDACIONES -->
+      <section id="sec-turismo" class="view-section">
+<div class="section-head"><div><h2>Turismo, Ríos y Gastronomía de Ecuador</h2><p>Veredicto de ingreso y equipo recomendado, calculados con la lluvia en vivo de la ciudad seleccionada. Ubicaciones aproximadas.</p></div></div>
+<div class="ns-live nsLive"></div><div class="ns-row" id="nsTf"></div><div class="ns-grid" id="nsTur"></div>
+</section>
+
+      <section id="sec-mis-lugares" class="view-section">
+<div class="section-head"><div><h2>Mis Lugares y Recordatorios <span class="badge badge-amber">PRO</span></h2><p>Guarda hasta 5 ubicaciones y recibe alertas de inundación o lluvia intensa.</p></div></div>
+<div id="mlLock" class="ns-card ml-lock"><h3>🔒 Exclusivo del Plan Pro Premium</h3><p>Guarda hasta 5 ubicaciones (tu calle, tu colegio, tu casa) en un mapa interactivo y recibe recordatorios automáticos de inundación y lluvia intensa para cada una.</p><div class="ns-row" style="justify-content:center"><button class="ns-chip on" onclick="showSection('sec-planes')">Activar 15 días gratis</button><button class="ns-chip" onclick="showSection('sec-planes')">Suscribirme a Pro</button></div></div>
+<div id="mlPro" style="display:none">
+<div class="ns-card"><form class="ns-row" onsubmit="NS.ml.search(event)"><input class="ns-in" id="mlQ" style="flex:1;min-width:200px" placeholder="Buscar calle, dirección o colegio…"><button class="ns-chip on" type="submit">Buscar</button></form><div class="ns-row" id="mlRes"></div><div id="mlMap"></div><small>También puedes hacer clic en cualquier punto del mapa para colocar un marcador.</small>
+<div class="ns-row"><input class="ns-in" id="mlName" maxlength="80" style="flex:1;min-width:200px" placeholder="Nombre (ej. Mi calle, Colegio, Casa)"><small id="mlCo">Sin punto seleccionado</small><button class="ns-chip on" id="mlSave" onclick="NS.ml.save()">Guardar lugar</button></div>
+<p><b id="mlCnt">0 / 5 lugares guardados</b></p><p id="mlMsg"></p></div>
+<div class="ml-al" id="mlAlert"></div>
+<div class="ns-card"><h3>Recordatorios y notificaciones</h3><div class="ns-row"><label><input type="checkbox" id="mlOn" onchange="NS.ml.tog(this)"> Activar notificaciones</label><label>Hora diaria <input type="time" id="mlHr" class="ns-in" style="width:auto" value="06:30" onchange="NS.ml.hr(this.value)"></label><button class="ns-chip" onclick="NS.ml.test()">Probar alerta ahora</button></div><p style="font-size:.78rem;opacity:.75">Se revisa el clima de tus lugares cada 5 minutos y al volver a abrir la app y se avisa si hay riesgo de inundación o lluvia intensa. Funciona mientras NimboSignal esté abierto en tu navegador.</p><p id="mlMsg2"></p></div>
+<h3 style="margin:1.1rem 0 .3rem">Mis lugares en vivo</h3><div class="ns-grid" id="mlList"></div>
+
+<div class="ns-card" id="nsFamCard" style="margin-top:1.1rem; border-left:4px solid var(--cyan);">
+  <div class="card-top">
+    <h3 style="margin:0;">Círculo Familiar (Compartir mis 5 Lugares)</h3>
+    <span class="ns-pro-pill">PRO</span>
+  </div>
+  <p>Comparte tu lista de hasta 5 lugares guardados con tu familia para que todos vean en tiempo real si hay riesgo de inundación en casa, el colegio o el trabajo.</p>
+
+  <div style="display:flex; flex-direction:column; gap:0.5rem; padding:0.75rem; border-radius:14px; background:var(--bg-sub); border:1px solid var(--border);">
+    <strong style="font-size:0.86rem;">1. Tu Código Familiar para compartir:</strong>
+    <div class="ns-fam-code-pill">
+      <span id="nsFamOwnCode">NS-FAM-0000</span>
+      <button type="button" class="ns-chip on" onclick="NS.fam.shareOwn()">Copiar y Sincronizar</button>
+    </div>
+    <small id="nsFamOwnMsg" style="color:var(--text-muted);">Envía este código a un familiar con Plan Pro para que vea tus lugares guardados en vivo.</small>
+  </div>
+
+  <div style="display:flex; flex-direction:column; gap:0.5rem; padding:0.75rem; border-radius:14px; background:var(--bg-sub); border:1px solid var(--border);">
+    <strong style="font-size:0.86rem;">2. Ver lugares de un familiar:</strong>
+    <div class="ns-row" style="margin:0;">
+      <input class="ns-in" id="nsFamJoinIn" style="flex:1; min-width:190px;" placeholder="Pega el código familiar (ej. NS-FAM-XXXX o NSFAM:...)">
+      <button type="button" class="ns-chip on" onclick="NS.fam.join()">Conectar</button>
+      <button type="button" class="ns-chip" id="nsFamLeaveBtn" style="display:none;" onclick="NS.fam.leave()">Salir</button>
+    </div>
+    <small id="nsFamJoinMsg" style="color:var(--text-muted);"></small>
+  </div>
+
+  <div id="nsFamSharedHeader" style="display:none; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-top:0.3rem;">
+    <strong id="nsFamSharedTitle" style="font-size:0.95rem; color:var(--cyan);">Lugares compartidos del Círculo Familiar</strong>
+    <button type="button" class="ns-chip" onclick="NS.fam.refreshShared(1)">Actualizar en vivo</button>
+  </div>
+  <div class="ns-grid" id="nsFamList"></div>
+</div>
+
+</div></section>
+
+      <!-- 8. RECOMENDACIONES -->
     <section id="sec-recomendaciones" class="view-section">
       <div class="section-head">
         <h2>
@@ -2234,7 +2921,7 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
       </div>
     </section>
 
-    <!-- 9. EMERGENCIAS -->
+      <!-- 9. EMERGENCIAS -->
     <section id="sec-emergencias" class="view-section">
       <div class="section-head">
         <h2>
@@ -2274,7 +2961,7 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
       </div>
     </section>
 
-    <!-- 10. NIMBO AI -->
+      <!-- 10. NIMBO AI -->
     <section id="sec-ai" class="view-section">
       <div class="section-head">
         <h2>
@@ -2293,7 +2980,7 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
         <div class="chat-box" id="chatBox">
           <div class="msg msg-ai">
             <strong>Hola, soy Nimbo AI.</strong><br>
-            Consulta el clima de ríos (La Cocha, Jubones), colegios de Pasaje, países del mundo o protocolos de seguridad.
+            Pregúntame por cualquier colegio de Ecuador, calles, balnearios, playas, restaurantes, zonas turísticas de Ecuador o lugares turísticos de otros países.
           </div>
         </div>
 
@@ -2301,7 +2988,10 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
           <button class="btn btn-outline" onclick="quickAsk('¿Cómo está el Balneario La Cocha, Pasaje?')">La Cocha</button>
           <button class="btn btn-outline" onclick="quickAsk('¿Cómo está el Río Jubones y Casacay?')">Río Jubones</button>
           <button class="btn btn-outline" onclick="quickAsk('¿Cómo está el colegio Carmen Mora?')">Carmen Mora</button>
-          <button class="btn btn-outline" onclick="quickAsk('¿Qué hacer ante tormentas eléctricas?')">Tormentas</button>
+          <button class="btn btn-outline" onclick="quickAsk('¿Cómo está el colegio Vicente Rocafuerte en Guayaquil?')">Vicente Rocafuerte</button>
+            <button class="btn btn-outline" onclick="quickAsk('¿Cómo está la Laguna del Quilotoa?')">Quilotoa</button>
+            <button class="btn btn-outline" onclick="quickAsk('¿Cómo está Machu Picchu en Perú?')">Machu Picchu</button>
+            <button class="btn btn-outline" onclick="quickAsk('¿Qué hacer ante tormentas eléctricas?')">Tormentas</button>
         </div>
 
         <form style="display:flex; flex-direction:column; gap:0.65rem;" onsubmit="handleChatSubmit(event)">
@@ -2311,7 +3001,7 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
       </div>
     </section>
 
-    <!-- 11. NOTICIAS OFICIALES POR PAÍS Y REGIÓN -->
+      <!-- 11. NOTICIAS OFICIALES POR PAÍS Y REGIÓN -->
     <section id="sec-noticias" class="view-section">
       <div class="section-head">
         <h2>
@@ -2361,7 +3051,18 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
       </div>
     </section>
 
-    <!-- 12. PLANES: PLAN GRATUITO ACTIVO POR DEFECTO + OPCIÓN DE ACTIVAR PLAN PRO PREMIUM -->
+      <section id="sec-impacto" class="view-section">
+<div class="section-head"><div><h2>Impacto Detallado del Fenómeno El Niño (Ciudad por Ciudad y Global)</h2><p>Estado NOAA CPC (12 nov 2026): Aviso de El Niño; fuerte a muy fuerte probable hasta ene–mar 2027. Los impactos son probables, no garantizados.</p></div></div>
+<div class="ns-row" id="nsCity"></div><div id="nsCityBox"></div>
+<h3 style="margin:1.35rem 0 .5rem">Panorama Global (NOAA / OMM)</h3><div class="ns-row" id="nsGt"></div><div id="nsGb"></div>
+</section>
+
+      <section id="sec-noticias-reg" class="view-section">
+<div class="section-head"><div><h2>Noticias Verificadas por Región</h2><p>Se filtran según la ciudad o región seleccionada. Para los comunicados oficiales en vivo, use la sección Noticias Oficiales.</p></div></div>
+<div class="ns-row" id="nsNf"></div><div class="ns-grid" id="nsNews"></div>
+</section>
+
+      <!-- 12. PLANES: PLAN GRATUITO ACTIVO POR DEFECTO + OPCIÓN DE ACTIVAR PLAN PRO PREMIUM -->
     <section id="sec-planes" class="view-section">
       <div class="section-head">
         <h2>
@@ -2452,24 +3153,29 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
           <p style="font-size:0.84rem; color:var(--text-muted);">
             Mira este video breve para conocer todo lo que incluye el Plan Gratuito y cómo aprovechar el Plan Pro Premium.
           </p>
-          <div class="ns-video-wrap">
-            <video id="nsPlanPromoVideo" controls playsinline preload="metadata" onerror="document.getElementById('nsPlanVideoFallback').classList.add('show')">
-              <source src="https://raw.githubusercontent.com/evanmj23/NimboSignal/main/planes-nimbosignal.mp4" type="video/mp4" />
+          <div class="ns-video-wrap" style="max-width:760px; margin:0.25rem auto 0;">
+            <video id="nsPlanPromoVideo" controls playsinline preload="metadata">
+              <source src="./planes-nimbosignal.mp4" type="video/mp4" />
+              <source src="https://raw.githubusercontent.com/evanmj23/NimboSignal/main/planes-nimbosignal.mp4" type="video/mp4" onerror="document.getElementById('nsPlanVideoFallback').classList.add('show')" />
               Tu navegador no soporta la reproducción de video HTML5.
             </video>
             <div class="ns-video-fallback" id="nsPlanVideoFallback">
-              <svg class="ico ico-lg" style="color:var(--cyan); width:36px; height:36px;" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-              <strong style="font-size:0.96rem;">Contenedor de Video Listo (.mp4 desde GitHub)</strong>
-              <span style="font-size:0.78rem; color:#94a3b8; max-width:340px;">
-                Sube tu archivo <code style="color:#5ca4c4;">planes-nimbosignal.mp4</code> a tu repositorio de GitHub y se reproducirá automáticamente aquí.
+              <svg class="ico ico-lg" style="color:var(--cyan); width:40px; height:40px;" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <strong style="font-size:1rem;">Video Explicativo de Planes (planes-nimbosignal.mp4)</strong>
+              <span style="font-size:0.82rem; color:#94a3b8; max-width:440px;">
+                Coloca <code style="color:#5ca4c4;">planes-nimbosignal.mp4</code> junto a este archivo HTML o selecciónalo directamente desde tu dispositivo:
               </span>
+              <label class="ns-file-pick-btn">
+                Seleccionar planes-nimbosignal.mp4
+                <input type="file" accept="video/mp4,video/*" style="display:none;" onchange="nsLoadLocalPlanVideo(this)" />
+              </label>
             </div>
           </div>
         </div>
 
     </section>
 
-    <!-- 13. AJUSTES Y CUENTA -->
+      <!-- 13. AJUSTES Y CUENTA -->
     <section id="sec-ajustes" class="view-section">
       <div class="section-head">
         <h2>
@@ -2525,90 +3231,7 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
         </div>
       </div>
     </section>
-
-  
-<section id="sec-calles" class="view-section">
-<div class="section-head"><div><h2>Calles y Vías: Estado en Vivo por Ciudad</h2><p>Calles y avenidas con su tramo de referencia, evaluadas con la lluvia en vivo (Open-Meteo) de sus coordenadas y con los reportes ciudadanos de las últimas 3 horas. Coordenadas referenciales.</p></div></div>
-<div class="ns-live nsLive"></div>
-<div class="ns-card"><h3>Buscador de Calles Inundadas y Estado de Vías</h3>
-<div class="ns-row"><select class="ns-in" id="cyCity" style="max-width:220px" onchange="NS.cy.man=1;NS.cy.go()" aria-label="Ciudad"></select><input class="ns-in" id="nsVq" style="flex:1;min-width:200px" placeholder="Buscar calle o avenida (Rocafuerte, 25 de Junio, Amazonas…)" oninput="NS.cy.r()"><button class="ns-chip on" onclick="NS.cy.go(1)">Actualizar datos en vivo</button></div>
-<div class="ns-row"><select class="ns-in" id="nsSim" style="max-width:300px" onchange="NS.sm(this.value)"><option value="">Escenario (mapa y turismo): condición en vivo</option><option value="0">Escenario: sin lluvia</option><option value="1">Escenario: lluvia moderada</option><option value="2">Escenario: lluvia intensa (El Niño)</option></select></div>
-<div class="ns-row" id="nsVf"></div><div class="ns-live" id="cySum">Consultando…</div></div>
-<div class="ns-grid" id="nsVias"></div>
-<div class="ns-card"><h3>Reportes ciudadanos de inundación</h3><p>Inicia sesión y reporta el estado real de una calle; los últimos reportes se muestran a todos y verifican el estado de las calles de arriba.</p>
-<div class="ns-row"><select class="ns-in" id="nsRc" style="flex:1;min-width:180px"></select><select class="ns-in" id="nsRe" style="max-width:190px"><option value="inundada">Inundada / Cerrada</option><option value="precaucion">Precaución / Agua acumulada</option><option value="transitable">Transitable</option></select></div>
-<div class="ns-row"><input class="ns-in" id="nsRt" maxlength="280" style="flex:1;min-width:200px" placeholder="Detalle breve (máx. 280 caracteres)"><button class="ns-chip on" onclick="NS.sendRep()">Enviar reporte</button></div><p id="nsRm"></p><div id="nsReps"></div></div>
-</section>
-<section id="sec-mis-lugares" class="view-section">
-<div class="section-head"><div><h2>Mis Lugares y Recordatorios <span class="badge badge-amber">PRO</span></h2><p>Guarda hasta 5 ubicaciones y recibe alertas de inundación o lluvia intensa.</p></div></div>
-<div id="mlLock" class="ns-card ml-lock"><h3>🔒 Exclusivo del Plan Pro Premium</h3><p>Guarda hasta 5 ubicaciones (tu calle, tu colegio, tu casa) en un mapa interactivo y recibe recordatorios automáticos de inundación y lluvia intensa para cada una.</p><div class="ns-row" style="justify-content:center"><button class="ns-chip on" onclick="showSection('sec-planes')">Activar 15 días gratis</button><button class="ns-chip" onclick="showSection('sec-planes')">Suscribirme a Pro</button></div></div>
-<div id="mlPro" style="display:none">
-<div class="ns-card"><form class="ns-row" onsubmit="NS.ml.search(event)"><input class="ns-in" id="mlQ" style="flex:1;min-width:200px" placeholder="Buscar calle, dirección o colegio…"><button class="ns-chip on" type="submit">Buscar</button></form><div class="ns-row" id="mlRes"></div><div id="mlMap"></div><small>También puedes hacer clic en cualquier punto del mapa para colocar un marcador.</small>
-<div class="ns-row"><input class="ns-in" id="mlName" maxlength="80" style="flex:1;min-width:200px" placeholder="Nombre (ej. Mi calle, Colegio, Casa)"><small id="mlCo">Sin punto seleccionado</small><button class="ns-chip on" id="mlSave" onclick="NS.ml.save()">Guardar lugar</button></div>
-<p><b id="mlCnt">0 / 5 lugares guardados</b></p><p id="mlMsg"></p></div>
-<div class="ml-al" id="mlAlert"></div>
-<div class="ns-card"><h3>Recordatorios y notificaciones</h3><div class="ns-row"><label><input type="checkbox" id="mlOn" onchange="NS.ml.tog(this)"> Activar notificaciones</label><label>Hora diaria <input type="time" id="mlHr" class="ns-in" style="width:auto" value="06:30" onchange="NS.ml.hr(this.value)"></label><button class="ns-chip" onclick="NS.ml.test()">Probar alerta ahora</button></div><p style="font-size:.78rem;opacity:.75">Se revisa el clima de tus lugares cada 5 minutos y al volver a abrir la app y se avisa si hay riesgo de inundación o lluvia intensa. Funciona mientras NimboSignal esté abierto en tu navegador.</p><p id="mlMsg2"></p></div>
-<h3 style="margin:1.1rem 0 .3rem">Mis lugares en vivo</h3><div class="ns-grid" id="mlList"></div>
-
-<div class="ns-card" id="nsFamCard" style="margin-top:1.1rem; border-left:4px solid var(--cyan);">
-  <div class="card-top">
-    <h3 style="margin:0;">Círculo Familiar (Compartir mis 5 Lugares)</h3>
-    <span class="ns-pro-pill">PRO</span>
-  </div>
-  <p>Comparte tu lista de hasta 5 lugares guardados con tu familia para que todos vean en tiempo real si hay riesgo de inundación en casa, el colegio o el trabajo.</p>
-
-  <div style="display:flex; flex-direction:column; gap:0.5rem; padding:0.75rem; border-radius:14px; background:var(--bg-sub); border:1px solid var(--border);">
-    <strong style="font-size:0.86rem;">1. Tu Código Familiar para compartir:</strong>
-    <div class="ns-fam-code-pill">
-      <span id="nsFamOwnCode">NS-FAM-0000</span>
-      <button type="button" class="ns-chip on" onclick="NS.fam.shareOwn()">Copiar y Sincronizar</button>
-    </div>
-    <small id="nsFamOwnMsg" style="color:var(--text-muted);">Envía este código a un familiar con Plan Pro para que vea tus lugares guardados en vivo.</small>
-  </div>
-
-  <div style="display:flex; flex-direction:column; gap:0.5rem; padding:0.75rem; border-radius:14px; background:var(--bg-sub); border:1px solid var(--border);">
-    <strong style="font-size:0.86rem;">2. Ver lugares de un familiar:</strong>
-    <div class="ns-row" style="margin:0;">
-      <input class="ns-in" id="nsFamJoinIn" style="flex:1; min-width:190px;" placeholder="Pega el código familiar (ej. NS-FAM-XXXX o NSFAM:...)">
-      <button type="button" class="ns-chip on" onclick="NS.fam.join()">Conectar</button>
-      <button type="button" class="ns-chip" id="nsFamLeaveBtn" style="display:none;" onclick="NS.fam.leave()">Salir</button>
-    </div>
-    <small id="nsFamJoinMsg" style="color:var(--text-muted);"></small>
-  </div>
-
-  <div id="nsFamSharedHeader" style="display:none; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-top:0.3rem;">
-    <strong id="nsFamSharedTitle" style="font-size:0.95rem; color:var(--cyan);">Lugares compartidos del Círculo Familiar</strong>
-    <button type="button" class="ns-chip" onclick="NS.fam.refreshShared(1)">Actualizar en vivo</button>
-  </div>
-  <div class="ns-grid" id="nsFamList"></div>
-</div>
-
-</div></section>
-<section id="sec-turismo" class="view-section">
-<div class="section-head"><div><h2>Turismo, Ríos y Gastronomía de Ecuador</h2><p>Veredicto de ingreso y equipo recomendado, calculados con la lluvia en vivo de la ciudad seleccionada. Ubicaciones aproximadas.</p></div></div>
-<div class="ns-live nsLive"></div><div class="ns-row" id="nsTf"></div><div class="ns-grid" id="nsTur"></div>
-</section>
-<section id="sec-impacto" class="view-section">
-<div class="section-head"><div><h2>Impacto Detallado del Fenómeno El Niño (Ciudad por Ciudad y Global)</h2><p>Estado NOAA CPC (12 nov 2026): Aviso de El Niño; fuerte a muy fuerte probable hasta ene–mar 2027. Los impactos son probables, no garantizados.</p></div></div>
-<div class="ns-row" id="nsCity"></div><div id="nsCityBox"></div>
-<h3 style="margin:1.35rem 0 .5rem">Panorama Global (NOAA / OMM)</h3><div class="ns-row" id="nsGt"></div><div id="nsGb"></div>
-</section>
-<section id="sec-noticias-reg" class="view-section">
-<div class="section-head"><div><h2>Noticias Verificadas por Región</h2><p>Se filtran según la ciudad o región seleccionada. Para los comunicados oficiales en vivo, use la sección Noticias Oficiales.</p></div></div>
-<div class="ns-row" id="nsNf"></div><div class="ns-grid" id="nsNews"></div>
-</section>
-<div class="ns-modal" id="nsArt"><div class="ns-card ns-box"><div id="nsArtB"></div><div class="ns-row"><button class="ns-chip" onclick="showSection('sec-noticias');NS.cl('nsArt')">Ver noticias oficiales</button><button class="ns-chip on" onclick="NS.cl('nsArt')">Cerrar</button></div></div></div>
-<div class="ns-modal" id="nsAcc"><div class="ns-card ns-box">
-<div class="ns-row" style="justify-content:space-between"><h3>Cuenta y Estado del Plan</h3><button class="ns-chip" onclick="NS.cl('nsAcc')">Cerrar</button></div>
-<p id="nsAccSt"></p>
-<div id="nsLog"><input class="ns-in" id="nsEm" type="email" autocomplete="email" placeholder="Correo electrónico"><input class="ns-in" id="nsPw" type="password" autocomplete="current-password" placeholder="Contraseña (mínimo 6 caracteres)" style="margin-top:.6rem">
-<div class="ns-row"><button class="ns-chip on" onclick="NS.sign(0)">Ingresar</button><button class="ns-chip" onclick="NS.sign(1)">Crear cuenta</button><button class="ns-chip" onclick="NS.sign(2)">Continuar con Google</button></div><p style="font-size:.78rem;opacity:.85;margin-top:.5rem">En la app, usa <b>Correo y Contraseña</b> (rápido y seguro): tu plan Premium se sincroniza al instante con la web.</p></div>
-<button class="ns-chip" id="nsOut" style="display:none" onclick="NSF.out()">Cerrar sesión</button>
-<hr style="opacity:.2;margin:.9rem 0"><button class="ns-chip on" id="nsTr" onclick="NS.trial()">Activar 15 días gratis</button>
-<p style="font-size:.82rem;margin-top:.65rem">Premium: <b>$1,99 USD</b> por 30 días (tarjeta o PayPal).</p><div id="nsPP"></div>
-<p style="margin-top:.85rem">¿Tienes un código promocional o de acceso?</p><div class="ns-row"><input class="ns-in" id="nsCode" style="flex:1" placeholder="Código" autocomplete="off"><button class="ns-chip on" onclick="NS.redeem(document.getElementById('nsCode').value,'nsAccMsg')">Canjear</button></div><p id="nsAccMsg" style="font-size:.82rem"></p>
-</div></div>
-</main>
+    </main>
 
   <footer>
     <strong>EvMJ23</strong>
@@ -2692,6 +3315,9 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 
     function switchRegionMode(mode) {
       showSection(mode === 'global' ? 'sec-global' : 'sec-veredicto');
+      if (mode === 'global' && typeof window.nsEnsureGlobalReady === 'function') {
+        window.nsEnsureGlobalReady();
+      }
     }
 
     function chooseStartMode(mode) {
@@ -3840,11 +4466,11 @@ const NS=window.NS={city:CIT[0],rain:0,sim:null,tag:'',vf:'all',tf:'all',cf:'all
 try{Object.assign(NS.prem,JSON.parse(localStorage.getItem(PK)))}catch(e){}
 const R=()=>NS.sim!==null?NS.sim:NS.rain,eff=v=>2-Math.max(0,R()-(+v-1)),bc=s=>'b'+(2-s);
 const chips=(id,o,cb,init)=>{const h=$(id);h.innerHTML=o.map((x,i)=>`<button class="ns-chip${x[1]===init?' on':''}" data-v="${i}">${x[0]}</button>`).join('');h.onclick=e=>{const b=e.target.closest('button');if(!b)return;h.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');cb(o[b.dataset.v][1])}};
-const riv=(r,lv)=>{const s=Math.min(2,+r[4]+R());return `<span class="ns-b ${bc(s)}">${CAU[s]}</span><h4>${r[0]}</h4><small>${r[1]}</small><p>${r[5]}</p>${lv?`<p class="nsRw" data-la="${r[2]}" data-lo="${r[3]}"><b>Clima en vivo:</b> consultando…</p>`:''}<p><b>¿Se puede meter?</b> <span class="ns-b ${bc(s)}">${VER[s]}</span></p><p><b>Qué ropa y equipo llevar:</b> ${GEA[s]}</p>`};
-const bch=r=>{const s=Math.min(2,+r[4]+(R()==2?1:0));return `<span class="ns-b ${bc(s)}">Playa</span><h4>${r[0]}</h4><small>${r[1]}</small><p><b>Oleaje:</b> ${r[5]}</p><p><b>Marea:</b> según la tabla del INOCAR; las mareas son mayores en luna nueva y llena.</p><p><b>Clima:</b> ${NS.tag||'consultando…'}</p><p><b>¿Se puede meter?</b> <span class="ns-b ${bc(s)}">${VEB[s]}</span></p><p><b>Qué ropa y equipo llevar:</b> ${GEB[s]}</p>`};
+const riv=(r,lv)=>{const s=Math.min(2,+r[4]+R());return `<span class="ns-b ${bc(s)}">${CAU[s]}</span><h4>${r[0]}</h4><small>${r[1]}</small><p>${r[5]}</p><p><b>Clima sincronizado:</b> ${NS.tag||'consultando…'}</p>${lv?`<p class="nsRw" data-la="${r[2]}" data-lo="${r[3]}"><b>Punto exacto:</b> consultando…</p>`:''}<p><b>Estado:</b> <span class="ns-b ${bc(s)}">${VER[s]}</span></p><p><b>Qué ropa y equipo llevar:</b> ${GEA[s]}</p>`};
+const bch=r=>{const s=Math.min(2,+r[4]+(R()==2?1:0));return `<span class="ns-b ${bc(s)}">${VEB[s]}</span><h4>${r[0]}</h4><small>${r[1]}</small><p><b>Oleaje:</b> ${r[5]}</p><p><b>Marea:</b> según la tabla del INOCAR; las mareas son mayores en luna nueva y llena.</p><p><b>Clima sincronizado:</b> ${NS.tag||'consultando…'}</p><p><b>Qué ropa y equipo llevar:</b> ${GEB[s]}</p>`};
 const rst=r=>`<span class="ns-b b1">Gastronomía</span><h4>${r[0]}</h4><small>${r[1]}</small><p><b>Especialidad:</b> ${r[4]}</p><p><b>Consejo según el clima:</b> ${r[5]}</p>`;
-const via=r=>{const e=eff(r[4]);return `<span class="ns-b b${e}">${ES[e]}</span><small>${r[1]}</small><h4>${r[0]}</h4><p>${DEP[e]}. ${PAS[e]}.</p><p><b>Ruta alterna:</b> ${r[5]}</p>`};
-const col=r=>{const e=eff(r[4]);return `<span class="ns-b b${e}">${ALR[e]}</span><span class="ns-b b${e}">${MOD[e]}</span><h4>${r[0]}</h4><small>${r[1]}</small><p><b>Acceso:</b> ${r[5]}. ${['Calles de acceso inundadas; evite el traslado.','Calles de acceso con agua acumulada; precaución.','Calles de acceso transitables.'][e]}</p>`};
+const via=r=>{const e=eff(r[4]);return `<span class="ns-b b${e}">${ES[e]}</span><small>${r[1]}</small><h4>${r[0]}</h4><p>${DEP[e]}. ${PAS[e]}.</p><p><b>Clima aplicado:</b> ${NS.tag||'consultando…'}</p><p><b>Ruta alterna:</b> ${r[5]}</p>`};
+const col=r=>{const e=eff(r[4]);return `<span class="ns-b b${e}">${ALR[e]}</span><span class="ns-b b${e}">${MOD[e]}</span><h4>${r[0]}</h4><small>${r[1]}</small><p><b>Clima aplicado:</b> ${NS.tag||'consultando…'}</p><p><b>Acceso:</b> ${r[5]}. ${['Calles de acceso inundadas; evite el traslado.','Calles de acceso con agua acumulada; precaución.','Calles de acceso transitables.'][e]}</p>`};
 const live=()=>{const t=['sin lluvia','lluvia moderada','lluvia intensa'][R()];document.querySelectorAll('.nsLive').forEach(x=>x.innerHTML=`<b>${NS.city[0]}</b> · ${NS.tag||'consultando clima…'} · Condición aplicada: <b>${t}</b>${NS.sim!==null?' (escenario)':' (en vivo)'}`)};
 const vias=()=>NS.cy&&NS.cy.r();
 const cole=()=>NS.co&&NS.co.r();
@@ -4032,7 +4658,7 @@ NS.renderProf=bad=>{
 NS.renderUser=()=>{NS.renderProf();NS.renderPay()};
 NS.acc=()=>{window.closeMobileDrawer&&closeMobileDrawer();const sb=$('#webSidebar');sb&&sb.classList.remove('open');NS.op('nsAcc');NS.renderAcc();if(window.paypal&&!NS.pp){NS.pp=1;paypal.Buttons(NS.ppOpts()).render('#nsPP')}else if(!window.paypal)$('#nsPP').textContent='PayPal no está disponible en este momento.'};
 /* ===== NimboSignal: Calles / Colegios / Mis Lugares (datos en vivo Open-Meteo + reportes Firestore) ===== */
-const CTS=['Pasaje','Machala','Santa Rosa','Huaquillas','Arenillas','El Guabo','Piñas','Zaruma','Guayaquil','Quito','Cuenca'],pad2=n=>String(n).padStart(2,'0');
+const CTS=["Pasaje", "Machala", "Santa Rosa", "Huaquillas", "Arenillas", "El Guabo", "Piñas", "Zaruma", "Portovelo", "Atahualpa", "Balsas", "Chilla", "Las Lajas", "Marcabelí", "Guayaquil", "Samborondón", "Durán", "Milagro", "Daule", "General Villamil Playas", "Quito", "Sangolquí", "Cayambe", "Machachi", "Cuenca", "Gualaceo", "Paute", "Azogues", "La Troncal", "Ambato", "Baños de Agua Santa", "Riobamba", "Latacunga", "Guaranda", "Ibarra", "Otavalo", "Tulcán", "Portoviejo", "Manta", "Chone", "Bahía de Caráquez", "Montecristi", "Jipijapa", "El Carmen", "Esmeraldas", "Atacames", "Santo Domingo", "Babahoyo", "Quevedo", "Salinas", "Santa Elena", "La Libertad", "Loja", "Catamayo", "Tena", "Puyo", "Nueva Loja", "Francisco de Orellana", "Macas", "Zamora", "Puerto Ayora", "Puerto Baquerizo Moreno"],pad2=n=>String(n).padStart(2,'0');
 const km=(a,b,c,d)=>Math.hypot((a-c)*111,(b-d)*111*Math.cos(a*Math.PI/180));
 const def=()=>CTS.includes(NS.city[0])?NS.city[0]:'Pasaje';
 // Catálogo de calles/avenidas: ciudad|calle y tramo|lat|lon|vulnerabilidad (1 zona baja, 2 media, 3 elevada). Coordenadas referenciales.
@@ -4081,8 +4707,8 @@ const U911='https://www.ecu911.gob.ec/',UINA='https://www.inamhi.gob.ec/',UMED='
 // Clima en vivo (Open-Meteo, varias coordenadas por llamada, caché de 60 s)
 NS.omc={};
 NS.om=async(P,fresh)=>{const K=p=>p[0]+','+p[1],n=Date.now(),u=[...new Map(P.map(p=>[K(p),p])).values()].filter(p=>fresh||!NS.omc[K(p)]||n-NS.omc[K(p)].ts>6e4);
-if(u.length){const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+u.map(p=>p[0]).join(',')+'&longitude='+u.map(p=>p[1]).join(',')+'&current=temperature_2m,precipitation,rain,weather_code&hourly=precipitation_probability,precipitation&forecast_days=1&timezone=auto&_t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);let j=await r.json();if(!Array.isArray(j))j=[j];
-u.forEach((p,i)=>{const d=j[i],h=d.hourly,k=Math.max(0,h.time.indexOf(d.current.time.slice(0,13)+':00')),q=h.precipitation_probability.slice(k,k+6).filter(x=>x!=null);NS.omc[K(p)]={ts:n,v:{t:Math.round(d.current.temperature_2m),mm:+(d.current.precipitation||0),pp:q.length?Math.max(...q):0,prev:(h.precipitation[k-1]||0)+(h.precipitation[k-2]||0),hh:nsHHMM()}}})}
+if(u.length){const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+u.map(p=>p[0]).join(',')+'&longitude='+u.map(p=>p[1]).join(',')+'&current=temperature_2m,precipitation,rain,showers,weather_code&hourly=precipitation_probability,precipitation,rain,showers&forecast_days=1&timezone=auto&_t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);let j=await r.json();if(!Array.isArray(j))j=[j];
+u.forEach((p,i)=>{const d=j[i],h=d.hourly,k=Math.max(0,h.time.indexOf(d.current.time.slice(0,13)+':00')),q=h.precipitation_probability.slice(k,k+6).filter(x=>x!=null);NS.omc[K(p)]={ts:n,v:{t:Math.round(d.current.temperature_2m),mm:+Math.max(d.current.precipitation||0,d.current.rain||0,d.current.showers||0).toFixed(1),pp:q.length?Math.max(...q):0,prev:(h.precipitation[k-1]||0)+(h.precipitation[k-2]||0),hh:nsHHMM()}}})}
 return P.map(p=>NS.omc[K(p)].v)};
 const W=(la,lo)=>{const o=NS.omc[la+','+lo];return o&&o.v};
 const EV=(w,v)=>{const l=w.mm+.5*w.prev,i=Math.min(3,Math.max(1,v||2))-1;return l>=[3,6,12][i]?0:(l>=[.6,1.5,3][i]||(i<2&&w.pp>=85))?1:2};
@@ -4277,8 +4903,8 @@ if(!isWV)getRedirectResult(auth,browserPopupRedirectResolver).catch(e=>{console.
           if (rafId) return;
           rafId = requestAnimationFrame(function() {
             rafId = null;
-            const target = e.target.closest('.card, .ns-card, .mode-choice');
-            document.querySelectorAll('.card[data-tilted], .ns-card[data-tilted], .mode-choice[data-tilted]').forEach(el => {
+            const target = e.target.closest('.card, .ns-card');
+            document.querySelectorAll('.card[data-tilted], .ns-card[data-tilted]').forEach(el => {
               if (el !== target) {
                 el.style.transform = '';
                 el.removeAttribute('data-tilted');
@@ -5214,6 +5840,1344 @@ if(!isWV)getRedirectResult(auth,browserPopupRedirectResolver).catch(e=>{console.
       hookNS();
     }
     setTimeout(hookNS, 600);
+  })();
+  </script>
+
+
+  <script id="nimbo-v33-engine">
+  (function() {
+    function fmtHour12(iso) {
+      if (!iso) return '--';
+      var hh = parseInt(String(iso).slice(11, 13), 10);
+      if (isNaN(hh)) return String(iso).slice(11, 16);
+      var suffix = hh >= 12 ? 'PM' : 'AM';
+      var h12 = hh % 12 === 0 ? 12 : hh % 12;
+      return h12 + suffix;
+    }
+
+    // 1. RENDERIZADOR DE LAS 2 GRÁFICAS ESTADÍSTICAS EN VIVO
+    window.nsRenderLiveCharts = function(cityName, data) {
+      if (!data || !data.hourly || !data.hourly.time) return;
+      var times = data.hourly.time;
+      var temps = data.hourly.temperature_2m || [];
+      var probs = data.hourly.precipitation_probability || [];
+      var precs = data.hourly.precipitation || [];
+
+      var startIdx = 0;
+      if (data.current && data.current.time) {
+        var curPrefix = String(data.current.time).slice(0, 13);
+        var found = times.findIndex(function(t) { return String(t).slice(0, 13) === curPrefix; });
+        if (found >= 0) startIdx = found;
+      }
+
+      var pts = [];
+      for (var k = 0; k < 24; k += 2) {
+        var idx = startIdx + k;
+        if (idx >= times.length) break;
+        var pVal = Number(precs[idx] || 0);
+        var prVal = Number(probs[idx] || 0);
+        var tVal = Number(temps[idx] || 0);
+        // Índice compuesto de saturación/caudal (0-100%)
+        var satVal = Math.min(100, Math.round(prVal * 0.65 + pVal * 9.5 + (data.recent3 || 0) * 3));
+        pts.push({
+          label: fmtHour12(times[idx]),
+          mm: Math.round(pVal * 10) / 10,
+          prob: Math.round(prVal),
+          temp: Math.round(tVal * 10) / 10,
+          sat: satVal
+        });
+      }
+      if (!pts.length) return;
+
+      // --- GRÁFICA 1: PRECIPITACIÓN (MM) Y SATURACIÓN/CAUDAL (%) ---
+      var svg1 = document.getElementById('nsChartRainSvg');
+      if (svg1) {
+        var W = 460, H = 185, padL = 34, padR = 14, padT = 18, padB = 28;
+        var plotW = W - padL - padR, plotH = H - padT - padB;
+        var maxMm = Math.max(5, Math.ceil(Math.max.apply(null, pts.map(function(p) { return p.mm; })) * 1.25));
+        var peakMm = Math.max.apply(null, pts.map(function(p) { return p.mm; }));
+
+        var badge1 = document.getElementById('nsChart1PeakBadge');
+        if (badge1) {
+          badge1.textContent = 'Pico: ' + peakMm.toFixed(1) + ' mm';
+          badge1.className = 'badge ' + (peakMm >= 6 ? 'badge-red' : peakMm >= 1.5 ? 'badge-amber' : 'badge-cyan');
+        }
+        var sub1 = document.getElementById('nsChart1Sub');
+        if (sub1) sub1.textContent = cityName + ' • Lluvia por hora y respuesta de drenaje';
+
+        var out = '';
+        // Grid horizontal
+        [0, 0.5, 1].forEach(function(f) {
+          var y = (padT + plotH * (1 - f)).toFixed(1);
+          var lbl = (maxMm * f).toFixed(f === 0 ? 0 : 1);
+          out += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="rgba(148,163,184,0.2)" stroke-dasharray="3,3" />';
+          out += '<text x="' + (padL - 5) + '" y="' + (+y + 3) + '" text-anchor="end" fill="#94a3b8" font-size="9.5">' + lbl + '</text>';
+        });
+
+        var stepX = plotW / pts.length;
+        var barW = Math.max(12, Math.min(22, stepX * 0.54));
+        var satCoords = [];
+
+        pts.forEach(function(p, i) {
+          var cx = padL + stepX * i + stepX / 2;
+          var barH = Math.max(2, (p.mm / maxMm) * plotH);
+          var bx = (cx - barW / 2).toFixed(1);
+          var by = (padT + plotH - barH).toFixed(1);
+          var barCol = p.mm >= 6 ? '#ef4444' : p.mm >= 1.5 ? '#f59e0b' : '#38bdf8';
+
+          var sy = (padT + plotH - (p.sat / 100) * plotH).toFixed(1);
+          satCoords.push(cx.toFixed(1) + ',' + sy);
+
+          var infoTxt = p.label + ': ' + p.mm.toFixed(1) + ' mm · Saturación ' + p.sat + '%';
+          out += '<g style="cursor:pointer;" onmouseenter="document.getElementById(\'nsChart1Readout\').textContent=\'' + infoTxt + '\'" onclick="document.getElementById(\'nsChart1Readout\').textContent=\'' + infoTxt + '\'">';
+          out += '<rect x="' + bx + '" y="' + by + '" width="' + barW.toFixed(1) + '" height="' + barH.toFixed(1) + '" rx="4" fill="' + barCol + '" opacity="0.88" />';
+          out += '<text x="' + cx.toFixed(1) + '" y="' + (H - 9) + '" text-anchor="middle" fill="#94a3b8" font-size="9.5">' + p.label + '</text>';
+          out += '</g>';
+        });
+
+        out += '<polyline fill="none" stroke="#f59e0b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" points="' + satCoords.join(' ') + '" />';
+        satCoords.forEach(function(pair) {
+          var xy = pair.split(',');
+          out += '<circle cx="' + xy[0] + '" cy="' + xy[1] + '" r="3.2" fill="#f59e0b" stroke="#0b1120" stroke-width="1.2" />';
+        });
+
+        svg1.innerHTML = out;
+        var ro1 = document.getElementById('nsChart1Readout');
+        if (ro1) ro1.textContent = pts[0].label + ': ' + pts[0].mm.toFixed(1) + ' mm · Sat. ' + pts[0].sat + '%';
+      }
+
+      // --- GRÁFICA 2: TEMPERATURA (°C) Y PROBABILIDAD DE LLUVIA (%) ---
+      var svg2 = document.getElementById('nsChartTempSvg');
+      if (svg2) {
+        var W2 = 460, H2 = 185, pL = 34, pR = 14, pT = 18, pB = 28;
+        var plW = W2 - pL - pR, plH = H2 - pT - pB;
+        var tList = pts.map(function(p) { return p.temp; });
+        var minT = Math.floor(Math.min.apply(null, tList) - 2);
+        var maxT = Math.ceil(Math.max.apply(null, tList) + 2);
+        if (maxT <= minT) maxT = minT + 4;
+
+        var badge2 = document.getElementById('nsChart2RangeBadge');
+        if (badge2) {
+          badge2.textContent = Math.round(Math.min.apply(null, tList)) + '°C mín / ' + Math.round(Math.max.apply(null, tList)) + '°C máx';
+        }
+        var sub2 = document.getElementById('nsChart2Sub');
+        if (sub2) sub2.textContent = cityName + ' • Temperatura y probabilidad horaria';
+
+        var out2 = '<defs><linearGradient id="nsTempAreaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3e9670" stop-opacity="0.34"/><stop offset="100%" stop-color="#3e9670" stop-opacity="0.02"/></linearGradient></defs>';
+        [0, 0.5, 1].forEach(function(f) {
+          var y = (pT + plH * (1 - f)).toFixed(1);
+          var tLbl = Math.round(minT + (maxT - minT) * f) + '°';
+          out2 += '<line x1="' + pL + '" y1="' + y + '" x2="' + (W2 - pR) + '" y2="' + y + '" stroke="rgba(148,163,184,0.2)" stroke-dasharray="3,3" />';
+          out2 += '<text x="' + (pL - 5) + '" y="' + (+y + 3) + '" text-anchor="end" fill="#94a3b8" font-size="9.5">' + tLbl + '</text>';
+        });
+
+        var step2 = plW / pts.length;
+        var tempPts = [], probPts = [];
+        pts.forEach(function(p, i) {
+          var cx = pL + step2 * i + step2 / 2;
+          var ty = pT + plH - ((p.temp - minT) / (maxT - minT)) * plH;
+          var py = pT + plH - (p.prob / 100) * plH;
+          tempPts.push([cx, ty, p]);
+          probPts.push([cx, py, p]);
+        });
+
+        var areaPath = 'M ' + tempPts[0][0].toFixed(1) + ',' + (pT + plH).toFixed(1) + ' ' +
+          tempPts.map(function(pt) { return 'L ' + pt[0].toFixed(1) + ',' + pt[1].toFixed(1); }).join(' ') +
+          ' L ' + tempPts[tempPts.length - 1][0].toFixed(1) + ',' + (pT + plH).toFixed(1) + ' Z';
+        out2 += '<path d="' + areaPath + '" fill="url(#nsTempAreaGrad)" />';
+
+        out2 += '<polyline fill="none" stroke="#4d96b8" stroke-width="2" stroke-dasharray="4,3" points="' +
+          probPts.map(function(pt) { return pt[0].toFixed(1) + ',' + pt[1].toFixed(1); }).join(' ') + '" />';
+
+        out2 += '<polyline fill="none" stroke="#3e9670" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="' +
+          tempPts.map(function(pt) { return pt[0].toFixed(1) + ',' + pt[1].toFixed(1); }).join(' ') + '" />';
+
+        tempPts.forEach(function(pt) {
+          var cx = pt[0].toFixed(1), ty = pt[1].toFixed(1), p = pt[2];
+          var txt = p.label + ': ' + Math.round(p.temp) + '°C · Prob. lluvia ' + p.prob + '%';
+          out2 += '<g style="cursor:pointer;" onmouseenter="document.getElementById(\'nsChart2Readout\').textContent=\'' + txt + '\'" onclick="document.getElementById(\'nsChart2Readout\').textContent=\'' + txt + '\'">';
+          out2 += '<circle cx="' + cx + '" cy="' + ty + '" r="3.6" fill="#3e9670" stroke="#0b1120" stroke-width="1.3" />';
+          out2 += '<text x="' + cx + '" y="' + (H2 - 9) + '" text-anchor="middle" fill="#94a3b8" font-size="9.5">' + p.label + '</text>';
+          out2 += '</g>';
+        });
+
+        svg2.innerHTML = out2;
+        var ro2 = document.getElementById('nsChart2Readout');
+        if (ro2) ro2.textContent = pts[0].label + ': ' + Math.round(pts[0].temp) + '°C · Prob. ' + pts[0].prob + '%';
+      }
+    };
+
+    // 2. SINCRONIZACIÓN DE MARCADORES DEL MAPA CON CLIMA Y ESTADOS REALES EN VIVO
+    window.nsSyncMapWithLiveWeather = function(cityName, data) {
+      if (!data || !data.current) return;
+      var c = data.current;
+      var code = Number(c.weather_code || 0);
+      var pNow = Math.max(Number(c.precipitation || 0), Number(c.rain || 0));
+      var p8 = Number(data.rain8 || 0);
+      var temp = Math.round(Number(c.temperature_2m || 0));
+
+      var liveSeverity = 0;
+      if (code >= 95 || pNow >= 5 || p8 >= 80) liveSeverity = 2;
+      else if (pNow >= 0.4 || (code >= 51 && code <= 86) || p8 >= 55) liveSeverity = 1;
+
+      if (window.NS) {
+        NS.liveRain = liveSeverity;
+        var skyLabel = (typeof interpretWeatherCode === 'function') ? interpretWeatherCode(code).label : 'En vivo';
+        NS.tag = cityName + ' · ' + temp + '°C (' + skyLabel + ')';
+        if (NS.m && typeof NS.mk === 'function') {
+          NS.mk();
+        }
+      }
+
+      var statusEl = document.getElementById('nsMapSyncStatusText');
+      if (statusEl) {
+        var condLabels = ['Tiempo estable (Sin lluvia)', 'Lluvia moderada / Precaución', 'Lluvia intensa / Alerta fluvial'];
+        statusEl.textContent = 'Estado en vivo aplicado: ' + condLabels[liveSeverity] + ' (' + temp + '°C)';
+      }
+    };
+
+    // Hook en nsVeredicto para alimentar gráficas y mapa en vivo automáticamente
+    function installV33Hooks() {
+      if (typeof window.nsVeredicto === 'function' && !window.nsVeredicto._v33Wrapped) {
+        var origVeredicto = window.nsVeredicto;
+        window.nsVeredicto = async function(cityName, lat, lon, fromNS, btnEl, silent) {
+          var res = await origVeredicto.apply(this, arguments);
+          try {
+            if (typeof nsOM === 'function') {
+              var d = await nsOM(Number(lat), Number(lon));
+              window.nsRenderLiveCharts(cityName, d);
+              window.nsSyncMapWithLiveWeather(cityName, d);
+            }
+          } catch (e) {}
+          return res;
+        };
+        window.nsVeredicto._v33Wrapped = true;
+      }
+
+      // Asegurar que la leyenda sincronizada del mapa exista encima de #nsMap
+      var mapBox = document.querySelector('#sec-mapa .map-frame-box');
+      if (mapBox && !document.getElementById('nsMapSyncBar')) {
+        var bar = document.createElement('div');
+        bar.id = 'nsMapSyncBar';
+        bar.className = 'ns-map-sync-bar';
+        bar.innerHTML =
+          '<div class="ns-map-legend-items">' +
+            '<span class="ns-map-legend-item"><i class="ns-map-pin-dot" style="background:#22c55e;"></i> Operativo / Apto</span>' +
+            '<span class="ns-map-legend-item"><i class="ns-map-pin-dot" style="background:#f59e0b;"></i> Precaución</span>' +
+            '<span class="ns-map-legend-item"><i class="ns-map-pin-dot" style="background:#ef4444;"></i> Alerta / Cerrado</span>' +
+            '<span class="ns-map-legend-item"><i class="ns-map-pin-dot" style="background:#38bdf8;"></i> Gastronomía</span>' +
+          '</div>' +
+          '<strong id="nsMapSyncStatusText" style="color:var(--cyan);">Sincronizado con clima satelital en vivo</strong>';
+        mapBox.parentNode.insertBefore(bar, mapBox);
+      }
+
+      // Cargar datos iniciales en las gráficas si aún no se han dibujado
+      var svg1 = document.getElementById('nsChartRainSvg');
+      if (svg1 && !svg1.innerHTML.trim() && typeof nsOM === 'function') {
+        var c = window.nsLastCity || { name: 'Pasaje, Ecuador', lat: -3.3256, lon: -79.8069 };
+        nsOM(c.lat, c.lon).then(function(d) {
+          window.nsRenderLiveCharts(c.name, d);
+          window.nsSyncMapWithLiveWeather(c.name, d);
+        }).catch(function(){});
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', installV33Hooks);
+    } else {
+      installV33Hooks();
+    }
+    setTimeout(installV33Hooks, 500);
+    setTimeout(installV33Hooks, 1500);
+  })();
+  </script>
+
+
+  <!-- NIMBOSIGNAL v3.5: COLEGIOS NACIONALES, MAPA AMPLIADO, CLIMA POR ZONAS DE CIUDAD Y NIMBO IA FLUIDA -->
+  <style id="ns-v34-css">
+    .ns-zone-overview {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--cyan);
+      border-radius: 18px;
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .ns-zone-pills-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.65rem;
+    }
+    .ns-zone-cat-box {
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.7rem 0.85rem;
+      font-size: 0.83rem;
+      line-height: 1.45;
+    }
+    .ns-zone-cat-box strong {
+      display: block;
+      margin-bottom: 0.22rem;
+      font-size: 0.85rem;
+    }
+    .ns-zone-cards-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 0.6rem;
+    }
+    .ns-zone-mini {
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.65rem 0.78rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.22rem;
+      font-size: 0.8rem;
+    }
+    .ns-zone-mini.st-rain { border-left: 3px solid #38bdf8; }
+    .ns-zone-mini.st-heavy { border-left: 3px solid #ef4444; }
+    .ns-zone-mini.st-drizzle { border-left: 3px solid #f59e0b; }
+    .ns-zone-mini.st-sunny { border-left: 3px solid #eab308; }
+    .ns-zone-mini.st-normal { border-left: 3px solid #3e9670; }
+    .ns-ai-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.45rem;
+    }
+    .ns-ai-chip-btn {
+      background: var(--bg-sub);
+      border: 1px solid var(--border);
+      color: var(--cyan);
+      border-radius: 999px;
+      padding: 0.3rem 0.72rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ns-ai-chip-btn:hover {
+      border-color: var(--cyan);
+      background: var(--cyan-soft);
+    }
+    #nsMap {
+      height: 660px !important;
+      min-height: 560px;
+    }
+    @media (max-width: 700px) {
+      #nsMap {
+        height: 74vh !important;
+        min-height: 420px;
+      }
+    }
+  </style>
+  <script id="ns-v35-js">
+  (function() {
+    const esc = s => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const norm = s => window.nsNorm ? window.nsNorm(s) : String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+
+    // =========================================================================
+    // A. PRECISIÓN METEOROLÓGICA AVANZADA (LLUVIA, GARÚA, TORMENTA Y SENSACIÓN)
+    // =========================================================================
+    function classifyPreciseWeather(cur, next6Prob, next3Mm) {
+      const code = Number(cur.weather_code || 0);
+      const precip = Math.max(Number(cur.precipitation || 0), Number(cur.rain || 0), Number(cur.showers || 0));
+      const isDay = Number(cur.is_day ?? 1) === 1;
+      const prob = Number(next6Prob || 0);
+      const upcomingMm = Number(next3Mm || 0);
+
+      if (code >= 95 || precip >= 8.0) {
+        return {
+          key: 'storm',
+          emoji: '⛈️',
+          label: 'Tormenta eléctrica / Aguacero intenso',
+          verdict: `Tormenta activa (${precip.toFixed(1)} mm/h)`,
+          risk: 'Alto',
+          advice: 'Evita calles bajas, ríos y árboles; busca resguardo seguro.'
+        };
+      }
+      if (precip >= 4.0 || [65, 81, 82].includes(code)) {
+        return {
+          key: 'heavy',
+          emoji: '🌧️',
+          label: 'Lluvia fuerte',
+          verdict: `Lluvia fuerte activa (${precip.toFixed(1)} mm/h)`,
+          risk: 'Alto',
+          advice: 'Posibles encharcamientos rápidos en zonas bajas; lleva impermeable.'
+        };
+      }
+      if (precip >= 1.0 || [61, 63, 66, 67, 80].includes(code)) {
+        return {
+          key: 'rain',
+          emoji: '🌧️',
+          label: 'Lluvia moderada',
+          verdict: `Lloviendo (${precip.toFixed(1)} mm/h)`,
+          risk: 'Moderado',
+          advice: 'Lleva paraguas o impermeable; calzada húmeda en vías principales.'
+        };
+      }
+      if ((precip >= 0.1 && precip < 1.0) || (code >= 51 && code <= 57)) {
+        return {
+          key: 'drizzle',
+          emoji: '🌦️',
+          label: 'Garuando / Llovizna ligera',
+          verdict: `Garuando (${precip.toFixed(1)} mm/h)`,
+          risk: 'Moderado',
+          advice: 'Garúa fina presente; lleva paraguas ligero o chompa impermeable.'
+        };
+      }
+      if (code === 45 || code === 48) {
+        return {
+          key: 'fog',
+          emoji: '🌫️',
+          label: 'Neblina / Bruma densa',
+          verdict: 'Neblina en el sector',
+          risk: 'Moderado',
+          advice: 'Visibilidad reducida en carreteras y zonas altas; conduce con precaución.'
+        };
+      }
+      if (prob >= 65 || upcomingMm >= 1.5) {
+        return {
+          key: 'soon_rain',
+          emoji: '🌥️',
+          label: 'Nublado con lluvia próxima',
+          verdict: `Sin lluvia ahora, ${prob}% prob. próximas horas`,
+          risk: 'Moderado',
+          advice: 'Aún no llueve, pero se esperan precipitaciones pronto; lleva paraguas.'
+        };
+      }
+      if (code === 0 || code === 1) {
+        return {
+          key: 'sunny',
+          emoji: isDay ? '☀️' : '🌙',
+          label: isDay ? 'Despejado / Soleado' : 'Noche despejada',
+          verdict: isDay ? 'Soleado y seco' : 'Despejado y seco',
+          risk: 'Bajo',
+          advice: isDay ? 'Tiempo seco y buena visibilidad; usa protector solar en horas pico.' : 'Noche estable y sin lluvia.'
+        };
+      }
+      return {
+        key: 'normal',
+        emoji: code === 2 ? '⛅' : '☁️',
+        label: code === 2 ? 'Parcialmente nublado' : 'Nublado / Normal',
+        verdict: 'Nublado pero seco (sin lluvia)',
+        risk: 'Bajo',
+        advice: 'Condiciones estables para clases, trabajo y traslados.'
+      };
+    }
+
+    // Sobrescribir interpretWeatherCode global para máxima precisión
+    window.interpretWeatherCode = function(code, precipMm, prob6h) {
+      return classifyPreciseWeather({ weather_code: code, precipitation: precipMm || 0, is_day: 1 }, prob6h || 0, 0);
+    };
+
+    // Mejorar nsOM y nsWx para capturar rain, showers, wind_gusts, cloud_cover y pronóstico horario exacto
+    const v35OmCache = {};
+    window.nsOM = async function(la, lo) {
+      const k = `${Number(la).toFixed(4)}_${Number(lo).toFixed(4)}`;
+      if (v35OmCache[k] && Date.now() - v35OmCache[k].ts < 60000) return v35OmCache[k].val;
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}` +
+        `&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,rain,showers,weather_code,cloud_cover,wind_speed_10m,wind_gusts_10m,is_day` +
+        `&hourly=precipitation_probability,precipitation,rain,showers,weather_code` +
+        `&forecast_days=2&timezone=auto`;
+      const res = await fetch(url, { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const d = await res.json();
+      const h = d.hourly || {};
+      const curTime = (d.current && d.current.time) ? d.current.time.slice(0, 13) + ':00' : '';
+      let idx = Array.isArray(h.time) ? h.time.indexOf(curTime) : 0;
+      if (idx < 0) idx = 0;
+      const probs6 = (h.precipitation_probability || []).slice(idx, idx + 6).filter(x => x != null);
+      const mm6 = (h.precipitation || []).slice(idx, idx + 6).reduce((s, x) => s + Number(x || 0), 0);
+      const mm3 = (h.precipitation || []).slice(idx + 1, idx + 4).reduce((s, x) => s + Number(x || 0), 0);
+      d.rain6 = probs6.length ? Math.max(...probs6) : 0;
+      d.mm6 = +mm6.toFixed(1);
+      d.mm3 = +mm3.toFixed(1);
+      d.precise = classifyPreciseWeather(d.current || {}, d.rain6, d.mm3);
+      v35OmCache[k] = { ts: Date.now(), val: d };
+      return d;
+    };
+
+    window.nsWx = async function(la, lo) {
+      const d = await window.nsOM(la, lo);
+      const c = d.current || {};
+      const mmNow = Math.max(Number(c.precipitation || 0), Number(c.rain || 0), Number(c.showers || 0));
+      return {
+        t: Math.round(Number(c.temperature_2m || 0)),
+        ap: Math.round(Number(c.apparent_temperature || c.temperature_2m || 0)),
+        hum: Math.round(Number(c.relative_humidity_2m || 0)),
+        mm: +mmNow.toFixed(1),
+        mm6: d.mm6 || 0,
+        wind: Math.round(Number(c.wind_speed_10m || 0)),
+        gusts: Math.round(Number(c.wind_gusts_10m || c.wind_speed_10m || 0)),
+        clouds: Math.round(Number(c.cloud_cover || 0)),
+        pp: d.rain6 || 0,
+        info: d.precise || classifyPreciseWeather(c, d.rain6, d.mm3)
+      };
+    };
+
+    // =========================================================================
+    // B. ESCÁNER MULTI-SECTOR EN VIVO PARA 28 CIUDADES DEL ECUADOR + RESTO
+    // =========================================================================
+    const CITY_ZONES_MAP = {
+      'pasaje': [
+        { name: 'Centro / Av. Rocafuerte', lat: -3.3264, lon: -79.8050 },
+        { name: 'Zona Norte / Av. Jubones', lat: -3.3198, lon: -79.8058 },
+        { name: 'Loma de Franco (Sureste)', lat: -3.3350, lon: -79.7998 },
+        { name: 'La Peaña (Oeste)', lat: -3.3418, lon: -79.8255 },
+        { name: 'Buenavista (Noroeste)', lat: -3.3045, lon: -79.8390 },
+        { name: 'Casacay / Río Jubones', lat: -3.3158, lon: -79.7395 }
+      ],
+      'machala': [
+        { name: 'Centro / Av. 25 de Junio', lat: -3.2588, lon: -79.9595 },
+        { name: 'Puerto Bolívar (Oeste)', lat: -3.2665, lon: -79.9675 },
+        { name: 'Entrada Este / Vía Pasaje', lat: -3.2618, lon: -79.9465 },
+        { name: 'La Providencia (Sur)', lat: -3.2740, lon: -79.9640 },
+        { name: 'Circunvalación Norte', lat: -3.2475, lon: -79.9695 }
+      ],
+      'santa rosa': [
+        { name: 'Centro de Santa Rosa', lat: -3.4490, lon: -79.9590 },
+        { name: 'Puerto Jelí (Norte)', lat: -3.4190, lon: -79.9560 },
+        { name: 'Bellavista (Oeste)', lat: -3.4300, lon: -79.9800 },
+        { name: 'La Avanzada (Sur)', lat: -3.4900, lon: -79.9000 }
+      ],
+      'huaquillas': [
+        { name: 'Centro / Av. República', lat: -3.4770, lon: -80.2320 },
+        { name: 'Canal Internacional', lat: -3.4750, lon: -80.2290 },
+        { name: 'Puerto Hualtaco', lat: -3.4420, lon: -80.2420 }
+      ],
+      'arenillas': [
+        { name: 'Centro de Arenillas', lat: -3.5510, lon: -80.0700 },
+        { name: 'Palmales (Suroeste)', lat: -3.5700, lon: -80.0900 },
+        { name: 'Represa Tahuín', lat: -3.6250, lon: -80.0250 }
+      ],
+      'el guabo': [
+        { name: 'Centro de El Guabo', lat: -3.2340, lon: -79.8330 },
+        { name: 'Barbones / Bajo Alto', lat: -3.3100, lon: -79.8950 },
+        { name: 'Tendales', lat: -3.2800, lon: -79.8300 }
+      ],
+      'pinas': [
+        { name: 'Centro de Piñas', lat: -3.6840, lon: -79.6830 },
+        { name: 'La Susaya / Parte Alta', lat: -3.6750, lon: -79.6800 }
+      ],
+      'zaruma': [
+        { name: 'Centro Histórico Zaruma', lat: -3.6915, lon: -79.6125 },
+        { name: 'Malvas / Muluncay', lat: -3.6650, lon: -79.6250 }
+      ],
+      'guayaquil': [
+        { name: 'Centro / Malecón 2000', lat: -2.1920, lon: -79.8800 },
+        { name: 'Urdesa / Norte', lat: -2.1640, lon: -79.8975 },
+        { name: 'Alborada / Tanca Marengo', lat: -2.1425, lon: -79.9085 },
+        { name: 'Guasmo / Sur', lat: -2.2260, lon: -79.8940 },
+        { name: 'Vía a la Costa', lat: -2.1592, lon: -79.9278 }
+      ],
+      'samborondon': [
+        { name: 'La Puntilla / Entre Ríos', lat: -2.1380, lon: -79.8650 },
+        { name: 'La Aurora / Vía Salitre', lat: -2.0750, lon: -79.8660 },
+        { name: 'Cabecera Cantonal', lat: -1.9628, lon: -79.7289 }
+      ],
+      'duran': [
+        { name: 'Centro / Av. Nicolás Lapentti', lat: -2.1745, lon: -79.8350 },
+        { name: 'El Recreo', lat: -2.1690, lon: -79.8295 }
+      ],
+      'milagro': [
+        { name: 'Centro / Av. 17 de Septiembre', lat: -2.1350, lon: -79.5930 },
+        { name: 'Norte / Vía Naranjito', lat: -2.1220, lon: -79.5850 }
+      ],
+      'quito': [
+        { name: 'Centro Histórico', lat: -0.2170, lon: -78.5130 },
+        { name: 'Norte / La Carolina', lat: -0.1755, lon: -78.4840 },
+        { name: 'Sur / Quitumbe', lat: -0.2910, lon: -78.5480 },
+        { name: 'Valle de los Chillos', lat: -0.3340, lon: -78.4480 },
+        { name: 'Cumbayá / Tumbaco', lat: -0.2030, lon: -78.4320 }
+      ],
+      'cuenca': [
+        { name: 'Centro / Río Tomebamba', lat: -2.9001, lon: -79.0059 },
+        { name: 'Norte / Parque Industrial', lat: -2.8780, lon: -78.9920 },
+        { name: 'Sur / Yanuncay', lat: -2.9150, lon: -79.0120 },
+        { name: 'Baños / Misicata', lat: -2.9120, lon: -79.0280 }
+      ],
+      'ambato': [
+        { name: 'Centro / Av. Cevallos', lat: -1.2412, lon: -78.6285 },
+        { name: 'Huachi / Av. Los Chasquis', lat: -1.2530, lon: -78.6340 },
+        { name: 'Ingahurco / Norte', lat: -1.2360, lon: -78.6180 }
+      ],
+      'portoviejo': [
+        { name: 'Centro / Av. Urbina', lat: -1.0535, lon: -80.4535 },
+        { name: 'Reales Tamarindos', lat: -1.0575, lon: -80.4590 },
+        { name: 'Crucita (Costa)', lat: -0.8710, lon: -80.5380 }
+      ],
+      'manta': [
+        { name: 'Centro / Malecón', lat: -0.9465, lon: -80.7250 },
+        { name: 'Tarqui / Av. 113', lat: -0.9585, lon: -80.7155 },
+        { name: 'Barbasquillo / Sur', lat: -0.9465, lon: -80.7335 }
+      ],
+      'loja': [
+        { name: 'Centro / Bernardo Valdivieso', lat: -3.9985, lon: -79.2025 },
+        { name: 'Sur / Av. Pío Jaramillo', lat: -4.0085, lon: -79.2040 },
+        { name: 'Norte / El Valle', lat: -3.9820, lon: -79.2010 }
+      ],
+      'esmeraldas': [
+        { name: 'Centro / Av. Libertad', lat: -0.9615, lon: -79.6530 },
+        { name: 'Las Palmas', lat: 0.9675, lon: -79.6515 },
+        { name: 'Ribera Río Esmeraldas', lat: 0.9520, lon: -79.6575 }
+      ],
+      'santo domingo': [
+        { name: 'Centro / Av. Quito', lat: -0.2525, lon: -79.1720 },
+        { name: 'Abraham Calazacón', lat: -0.2480, lon: -79.1650 },
+        { name: 'Vía Chone / Bypass', lat: -0.2575, lon: -79.1810 }
+      ],
+      'riobamba': [
+        { name: 'Centro / Primera Constituyente', lat: -1.6725, lon: -78.6485 },
+        { name: 'Norte / Av. Daniel León Borja', lat: -1.6650, lon: -78.6580 }
+      ],
+      'ibarra': [
+        { name: 'Centro / Av. Mariano Acosta', lat: 0.3485, lon: -78.1195 },
+        { name: 'Yahuarcocha / Norte', lat: 0.3710, lon: -78.1050 }
+      ],
+      'babahoyo': [
+        { name: 'Centro / Av. Universitaria', lat: -1.8015, lon: -79.5335 },
+        { name: 'Parroquia Barreiro', lat: -1.7945, lon: -79.5290 }
+      ],
+      'quevedo': [
+        { name: 'Centro / Av. 7 de Octubre', lat: -1.0245, lon: -79.4630 },
+        { name: 'San Camilo', lat: -1.0285, lon: -79.4595 }
+      ],
+      'salinas': [
+        { name: 'Malecón / Chipipe', lat: -2.2167, lon: -80.9667 },
+        { name: 'Muey / Santa Rosa', lat: -2.2285, lon: -80.9355 }
+      ],
+      'latacunga': [
+        { name: 'Centro / Sánchez de Orellana', lat: -0.9345, lon: -78.6155 },
+        { name: 'Norte / San Felipe', lat: -0.9280, lon: -78.6190 }
+      ],
+      'tena': [
+        { name: 'Centro / Malecón Tena', lat: -0.9920, lon: -77.8145 },
+        { name: 'Archidona (Norte)', lat: -0.9095, lon: -77.8075 }
+      ],
+      'puyo': [
+        { name: 'Centro / Av. Ceslao Marín', lat: -1.4875, lon: -78.0040 },
+        { name: 'Shell (Oeste)', lat: -1.4995, lon: -78.0615 }
+      ]
+    };
+
+    function getZonesForCity(cityName, lat, lon) {
+      const short = String(cityName || '').split(',')[0].trim();
+      const k = norm(short);
+      if (CITY_ZONES_MAP[k]) return CITY_ZONES_MAP[k];
+      return [
+        { name: `Centro de ${short}`, lat: Number(lat), lon: Number(lon) },
+        { name: `Sector Norte (${short})`, lat: Number(lat) + 0.025, lon: Number(lon) },
+        { name: `Sector Sur (${short})`, lat: Number(lat) - 0.025, lon: Number(lon) },
+        { name: `Sector Este`, lat: Number(lat), lon: Number(lon) + 0.025 },
+        { name: `Sector Oeste`, lat: Number(lat), lon: Number(lon) - 0.025 }
+      ];
+    }
+
+    function classifyZoneCondition(cur) {
+      const code = Number(cur.weather_code || 0);
+      const pNow = Math.max(Number(cur.precipitation || 0), Number(cur.rain || 0), Number(cur.showers || 0));
+      const isDay = Number(cur.is_day ?? 1) === 1;
+      const temp = Math.round(Number(cur.temperature_2m || 0));
+      if (code >= 95 || pNow >= 8.0) {
+        return { key: 'heavy', label: `Tormenta (${pNow.toFixed(1)} mm/h)`, badge: 'badge-danger', icon: '⛈️', temp };
+      }
+      if (pNow >= 4.0 || [65, 81, 82].includes(code)) {
+        return { key: 'heavy', label: `Lluvia fuerte (${pNow.toFixed(1)} mm/h)`, badge: 'badge-danger', icon: '🌧️', temp };
+      }
+      if (pNow >= 1.0 || [61, 63, 66, 67, 80].includes(code)) {
+        return { key: 'rain', label: `Lloviendo (${pNow.toFixed(1)} mm/h)`, badge: 'badge-warn', icon: '🌧️', temp };
+      }
+      if ((pNow >= 0.1 && pNow < 1.0) || (code >= 51 && code <= 57)) {
+        return { key: 'drizzle', label: `Garuando (${pNow.toFixed(1)} mm/h)`, badge: 'badge-warn', icon: '🌦️', temp };
+      }
+      if (code === 0 || code === 1) {
+        return { key: 'sunny', label: isDay ? 'Soleado' : 'Despejado', badge: 'badge-teal', icon: isDay ? '☀️' : '🌙', temp };
+      }
+      return { key: 'normal', label: code === 2 ? 'Parcialmente nublado' : 'Nublado / Normal', badge: 'badge-cyan', icon: code === 2 ? '⛅' : '☁️', temp };
+    }
+
+    const zoneScanCache = {};
+    window.nsScanCityZones = async function(cityName, lat, lon) {
+      const key = `${norm(cityName)}_${Number(lat).toFixed(2)}_${Number(lon).toFixed(2)}`;
+      if (zoneScanCache[key] && Date.now() - zoneScanCache[key].ts < 60000) {
+        return zoneScanCache[key].val;
+      }
+      const zones = getZonesForCity(cityName, lat, lon);
+      const lats = zones.map(z => z.lat.toFixed(4)).join(',');
+      const lons = zones.map(z => z.lon.toFixed(4)).join(',');
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current=temperature_2m,relative_humidity_2m,precipitation,rain,showers,weather_code,wind_speed_10m,is_day&timezone=auto`;
+      const res = await fetch(url, { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const raw = await res.json();
+      const arr = Array.isArray(raw) ? raw : [raw];
+      const evaluated = zones.map((z, idx) => {
+        const item = arr[idx] || arr[0];
+        const cur = item.current || {};
+        const st = classifyZoneCondition(cur);
+        return { ...z, ...st, hum: Math.round(Number(cur.relative_humidity_2m || 0)), wind: Math.round(Number(cur.wind_speed_10m || 0)) };
+      });
+      const generalCur = (arr[0] && arr[0].current) || {};
+      const general = classifyZoneCondition(generalCur);
+      const drizzling = evaluated.filter(z => z.key === 'drizzle').map(z => `${z.name} (${z.label})`);
+      const raining = evaluated.filter(z => z.key === 'rain' || z.key === 'heavy').map(z => `${z.name} (${z.label})`);
+      const sunny = evaluated.filter(z => z.key === 'sunny').map(z => z.name);
+      const normal = evaluated.filter(z => z.key === 'normal').map(z => z.name);
+      const hh = new Date().toLocaleTimeString('es-EC', { hour: '2-digit', minute: '2-digit' });
+      const val = { cityName, general, evaluated, drizzling, raining, sunny, normal, hh };
+      zoneScanCache[key] = { ts: Date.now(), val };
+      return val;
+    };
+
+    function renderPronosticoZoneCard(scan) {
+      const sec = document.getElementById('sec-pronostico');
+      const grid = document.getElementById('wkGrid');
+      if (!sec || !grid) return;
+      let box = document.getElementById('nsZoneLiveBox');
+      if (!box) {
+        box = document.createElement('div');
+        box.id = 'nsZoneLiveBox';
+        box.className = 'card';
+        box.style.marginTop = '1rem';
+        grid.parentNode.insertBefore(box, grid);
+      }
+      const g = scan.general;
+      const drizzleTxt = scan.drizzling.length ? scan.drizzling.join(' · ') : 'Ningún sector reporta garúa activa';
+      const rainTxt = scan.raining.length ? scan.raining.join(' · ') : 'Sin lluvia activa en los sectores';
+      const sunnyNormalParts = [];
+      if (scan.sunny.length) sunnyNormalParts.push(`Soleado/Despejado: ${scan.sunny.join(', ')}`);
+      if (scan.normal.length) sunnyNormalParts.push(`Nublado/Normal: ${scan.normal.join(', ')}`);
+      const sunnyNormalTxt = sunnyNormalParts.length ? sunnyNormalParts.join(' | ') : 'Todas las zonas con precipitación activa';
+
+      box.innerHTML = `
+        <div class="card-top" style="flex-wrap:wrap;gap:0.5rem;">
+          <strong style="font-size:0.96rem;">📡 Radar por Sectores en Vivo — ${esc(scan.cityName)}</strong>
+          <span class="badge ${g.badge}">${g.icon} General: ${esc(g.label)} (${g.temp}°C) · ${esc(scan.hh)}</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0.65rem;margin-top:0.5rem;">
+          <div style="padding:0.65rem 0.8rem;border-radius:12px;background:rgba(245,158,11,0.10);border:1px solid rgba(245,158,11,0.28);">
+            <div style="font-size:0.78rem;font-weight:700;color:#fbbf24;">🌦️ Zonas garuando</div>
+            <div style="font-size:0.84rem;margin-top:0.2rem;color:var(--text-main);">${esc(drizzleTxt)}</div>
+          </div>
+          <div style="padding:0.65rem 0.8rem;border-radius:12px;background:rgba(56,189,248,0.10);border:1px solid rgba(56,189,248,0.28);">
+            <div style="font-size:0.78rem;font-weight:700;color:#38bdf8;">🌧️ Zonas lloviendo</div>
+            <div style="font-size:0.84rem;margin-top:0.2rem;color:var(--text-main);">${esc(rainTxt)}</div>
+          </div>
+          <div style="padding:0.65rem 0.8rem;border-radius:12px;background:rgba(16,185,129,0.10);border:1px solid rgba(16,185,129,0.28);">
+            <div style="font-size:0.78rem;font-weight:700;color:#34d399;">☀️ Zonas soleadas / normales</div>
+            <div style="font-size:0.84rem;margin-top:0.2rem;color:var(--text-main);">${esc(sunnyNormalTxt)}</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:0.65rem;">
+          ${scan.evaluated.map(z => `<span class="badge ${z.badge}" style="font-size:0.76rem;">${z.icon} ${esc(z.name)}: ${esc(z.label)} (${z.temp}°C · Hum ${z.hum}%)</span>`).join('')}
+        </div>
+      `;
+    }
+
+    function updateVeredictoSectorsLive(scan) {
+      const list = document.getElementById('floodSectorsList');
+      if (!list || !scan || !Array.isArray(scan.evaluated)) return;
+      list.innerHTML = scan.evaluated.map(z => `
+        <li>
+          <span>${z.icon} ${esc(z.name)} <small style="opacity:0.75;">(${z.temp}°C · Hum ${z.hum}%)</small></span>
+          <span class="badge ${z.badge}">${esc(z.label)}</span>
+        </li>
+      `).join('');
+    }
+
+    function wrapCityForecasts() {
+      if (typeof window.nsWeekLoad === 'function' && !window.nsWeekLoad._v35Wrapped) {
+        const origWeekLoad = window.nsWeekLoad;
+        window.nsWeekLoad = async function() {
+          const res = await origWeekLoad.apply(this, arguments);
+          try {
+            const st = window.nsWeekState || { name: 'Pasaje, Ecuador', lat: -3.3256, lon: -79.8069 };
+            const scan = await window.nsScanCityZones(st.name, st.lat, st.lon);
+            renderPronosticoZoneCard(scan);
+            updateVeredictoSectorsLive(scan);
+          } catch (e) {}
+          return res;
+        };
+        window.nsWeekLoad._v35Wrapped = true;
+      }
+      if (typeof window.nsVeredicto === 'function' && !window.nsVeredicto._v35Wrapped) {
+        const origVer = window.nsVeredicto;
+        window.nsVeredicto = async function(cityName, lat, lon) {
+          const res = await origVer.apply(this, arguments);
+          try {
+            const scan = await window.nsScanCityZones(cityName, Number(lat), Number(lon));
+            renderPronosticoZoneCard(scan);
+            updateVeredictoSectorsLive(scan);
+          } catch (e) {}
+          return res;
+        };
+        window.nsVeredicto._v35Wrapped = true;
+      }
+    }
+
+    // =========================================================================
+    // C. UBICACIÓN EXACTA DE COLEGIOS EN MAPA + POPUP AUTOMÁTICO Y PIN PULSANTE
+    // =========================================================================
+    let exactPinMarker = null;
+    window.nsFocusSchoolOnMap = async function(name, lat, lon) {
+      const la = Number(lat), lo = Number(lon);
+      if (typeof window.showSection === 'function') window.showSection('sec-mapa');
+      setTimeout(async () => {
+        if (window.NS && typeof NS.map === 'function') {
+          NS.mf.C = 1;
+          document.querySelectorAll('#nsMc button').forEach(b => {
+            if (b.dataset.k === 'C') b.classList.add('on');
+          });
+          NS.map();
+          NS.mk();
+          if (NS.m && window.L) {
+            NS.m.setView([la, lo], 17);
+            if (exactPinMarker) {
+              try { NS.m.removeLayer(exactPinMarker); } catch (e) {}
+            }
+            const schoolInfo = (window.NS_COL || []).find(r => norm(r[0]) === norm(name));
+            const city = schoolInfo ? schoolInfo[1] : '';
+            const ref = schoolInfo ? schoolInfo[5] : '';
+            let wxHtml = 'Consultando clima exacto...';
+            try {
+              const wx = await window.nsWx(la, lo);
+              wxHtml = `${wx.info.emoji} <b>${esc(wx.info.verdict)}</b> · ${wx.t}°C · Lluvia: ${wx.mm} mm/h · Prob. 6h: ${wx.pp}%`;
+            } catch (e) {}
+            exactPinMarker = L.circleMarker([la, lo], {
+              radius: 14,
+              color: '#38bdf8',
+              fillColor: '#0ea5e9',
+              fillOpacity: 0.35,
+              weight: 3
+            }).addTo(NS.m);
+            exactPinMarker.bindPopup(
+              `<div style="min-width:210px;line-height:1.4;">` +
+              `<strong style="font-size:0.95rem;">🎓 ${esc(name)}</strong><br>` +
+              `<span style="color:#0284c7;font-weight:600;">${esc(city)}</span> · <small>GPS: ${la.toFixed(5)}, ${lo.toFixed(5)}</small><br>` +
+              `<small>${esc(ref)}</small><hr style="margin:5px 0;border:0;border-top:1px solid #cbd5e1;">` +
+              `<div style="font-size:0.82rem;">${wxHtml}</div></div>`
+            ).openPopup();
+          }
+        }
+        const lbl = document.getElementById('mapLocationLabel');
+        if (lbl) lbl.textContent = `${name} (${la.toFixed(4)}, ${lo.toFixed(4)})`;
+      }, 140);
+    };
+
+    function enhanceSchoolCardsWithMapPin() {
+      if (!window.NS || !NS.co || NS.co._v35Enhanced) return;
+      const origR = NS.co.r.bind(NS.co);
+      NS.co.r = function() {
+        origR();
+        const grid = document.getElementById('nsCole');
+        if (!grid) return;
+        grid.querySelectorAll('.ns-card').forEach(card => {
+          if (card.querySelector('.ns-school-map-btn')) return;
+          const h4 = card.querySelector('h4');
+          if (!h4) return;
+          const sName = h4.textContent.trim();
+          const found = (window.NS_COL || []).find(r => norm(r[0]) === norm(sName));
+          if (found) {
+            const coordsTag = document.createElement('div');
+            coordsTag.style.cssText = 'font-size:0.75rem;color:var(--text-muted);margin-top:0.35rem;';
+            coordsTag.textContent = `📌 Ubicación exacta: ${Number(found[2]).toFixed(5)}, ${Number(found[3]).toFixed(5)} · ${found[5] || found[1]}`;
+            card.appendChild(coordsTag);
+
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'ns-chip ns-school-map-btn';
+            btn.style.marginTop = '0.45rem';
+            btn.textContent = '📍 Ubicar punto exacto en el mapa';
+            btn.onclick = () => window.nsFocusSchoolOnMap(found[0], found[2], found[3]);
+            card.appendChild(btn);
+          }
+        });
+      };
+      NS.co._v35Enhanced = true;
+    }
+
+    function enhanceMapQuickFilters() {
+      const qf = document.getElementById('nsQf');
+      if (!qf || qf._v35Enhanced) return;
+      qf._v35Enhanced = true;
+      const presets = [
+        { label: '🇪🇨 Todo Ecuador', lat: -1.55, lon: -78.75, z: 7, filter: 'ALL' },
+        { label: '🎓 Todos los Colegios', lat: -1.65, lon: -78.90, z: 7, filter: 'C' },
+        { label: '🛣️ Calles y Vías', lat: -1.80, lon: -79.10, z: 7, filter: 'V' },
+        { label: '📍 Pasaje / El Oro', lat: -3.326, lon: -79.806, z: 14, filter: 'C' },
+        { label: '🏙️ Machala', lat: -3.259, lon: -79.956, z: 13, filter: 'C' },
+        { label: '🌆 Guayaquil', lat: -2.18, lon: -79.90, z: 12, filter: 'C' },
+        { label: '🏔️ Quito', lat: -0.22, lon: -78.50, z: 12, filter: 'C' },
+        { label: '🏛️ Cuenca', lat: -2.90, lon: -79.01, z: 13, filter: 'C' },
+        { label: '🌊 Playas', lat: -1.50, lon: -80.40, z: 8, filter: 'P' },
+        { label: '🏞️ Ríos y Balnearios', lat: -2.20, lon: -79.20, z: 8, filter: 'R' }
+      ];
+      qf.innerHTML = presets.map((p, idx) => `<button type="button" class="ns-chip" data-idx="${idx}">${p.label}</button>`).join('');
+      qf.onclick = e => {
+        const b = e.target.closest('button');
+        if (!b) return;
+        const p = presets[Number(b.dataset.idx)];
+        if (!p || !window.NS) return;
+        ['R', 'T', 'P', 'C', 'V'].forEach(k => { NS.mf[k] = (p.filter === 'ALL' || k === p.filter) ? 1 : 0; });
+        document.querySelectorAll('#nsMc button').forEach(x => x.classList.toggle('on', !!NS.mf[x.dataset.k]));
+        qf.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+        if (NS.m) {
+          NS.m.setView([p.lat, p.lon], p.z);
+          NS.mk();
+        }
+      };
+    }
+
+    // =========================================================================
+    // D. NIMBO AI INTELIGENTE Y CONTEXTUAL (COLEGIOS, CALLES, CIUDADES, CLIMA)
+    // =========================================================================
+    const TOURISM_DB = [
+      { name: 'Mirador San José y Cascadas de Buenavista', place: 'Pasaje, El Oro', scope: 'Ecuador', lat: -3.3050, lon: -79.8380, desc: 'Mirador panorámico hacia el valle de Pasaje, senderos ecológicos y cascadas naturales.', gear: 'Calzado con buen agarre, gorra, agua y repelente.' },
+      { name: 'Balneario Dos Bocas y La Cocha', place: 'Pasaje, El Oro', scope: 'Ecuador', lat: -3.3470, lon: -79.7560, desc: 'Ríos de agua cristalina rodeados de vegetación tropical en Pasaje.', gear: 'Ropa ligera, traje de baño, sandalias antideslizantes y bloqueador solar.' },
+      { name: 'Cascadas de Manuel (Uzhcurrumi)', place: 'Pasaje, El Oro', scope: 'Ecuador', lat: -3.3215, lon: -79.6045, desc: 'Conjunto de cascadas en la zona alta de Pasaje rumbo a la cordillera.', gear: 'Zapatos de trekking, impermeable ligero y ropa de recambio.' },
+      { name: 'Isla Jambelí y Manglares', place: 'Santa Rosa / Machala, El Oro', scope: 'Ecuador', lat: -3.2606, lon: -80.0116, desc: 'Playa extensa accesible en lancha desde Puerto Bolívar o Puerto Jelí.', gear: 'Protector solar FPS 50+, sombrero, gafas de sol y repelente.' },
+      { name: 'Bosque Petrificado de Puyango', place: 'Las Lajas / Puyango (El Oro–Loja)', scope: 'Ecuador', lat: -3.8820, lon: -80.0850, desc: 'Reserva paleontológica con troncos petrificados de más de 100 millones de años.', gear: 'Calzado cómodo para senderos, agua abundante y gorra.' },
+      { name: 'Ciudad Patrimonial de Zaruma y Minas', place: 'Zaruma, El Oro', scope: 'Ecuador', lat: -3.6915, lon: -79.6125, desc: 'Arquitectura republicana en madera, miradores andinos y café de altura.', gear: 'Chompa ligera para la tarde y calzado cómodo para cuestas.' },
+      { name: 'Islas Galápagos (Santa Cruz / San Cristóbal)', place: 'Galápagos, Ecuador', scope: 'Ecuador', lat: -0.7433, lon: -90.3133, desc: 'Fauna única en el mundo, Tortuga Bay, Estación Charles Darwin y playas de arena blanca.', gear: 'Bloqueador biodegradable, sombrero, gafas UV y calzado acuático.' },
+      { name: 'Baños de Agua Santa y Ruta de las Cascadas', place: 'Baños, Tungurahua', scope: 'Ecuador', lat: -1.3964, lon: -78.4247, desc: 'Pailón del Diablo, tarabitas, aguas termales y deportes de aventura.', gear: 'Impermeable, ropa deportiva de secado rápido y abrigo para la noche.' },
+      { name: 'Centro Histórico de Quito y Mitad del Mundo', place: 'Quito, Pichincha', scope: 'Ecuador', lat: -0.2201, lon: -78.5123, desc: 'Patrimonio Cultural de la Humanidad, iglesias coloniales, El Panecillo y Ciudad Mitad del Mundo.', gear: 'Abrigo o suéter, paraguas plegable y protector solar andino.' },
+      { name: 'Centro Histórico de Cuenca y Parque Nacional Cajas', place: 'Cuenca, Azuay', scope: 'Ecuador', lat: -2.9001, lon: -79.0059, desc: 'Catedral Nueva, barranco del río Tomebamba y lagunas glaciares en El Cajas.', gear: 'Chompa abrigada, cortavientos impermeable y calzado cerrado.' },
+      { name: 'Laguna de Quilotoa', place: 'Pujilí, Cotopaxi', scope: 'Ecuador', lat: -0.8583, lon: -78.9042, desc: 'Cráter volcánico con laguna color esmeralda a más de 3.800 m s. n. m.', gear: 'Ropa térmica, guantes, gorro de lana y bloqueador solar.' },
+      { name: 'Volcán Cotopaxi', place: 'Cotopaxi / Pichincha', scope: 'Ecuador', lat: -0.6838, lon: -78.4372, desc: 'Parque Nacional con páramo andino, laguna de Limpiopungo y refugio José Rivas.', gear: 'Abrigo térmico, cortavientos, gafas UV y calzado de montaña.' },
+      { name: 'Machu Picchu y Valle Sagrado', place: 'Cusco, Perú', scope: 'Internacional (Perú)', lat: -13.1631, lon: -72.5450, desc: 'Ciudadela inca en los Andes peruanos rodeada de bosque nublado.', gear: 'Impermeable, calzado de senderismo, gorra y bloqueador.' },
+      { name: 'Cartagena de Indias y Ciudad Amurallada', place: 'Bolívar, Colombia', scope: 'Internacional (Colombia)', lat: 10.4236, lon: -75.5478, desc: 'Murallas coloniales, Castillo San Felipe e Islas del Rosario.', gear: 'Ropa fresca de algodón, sombrero y protector solar alto.' },
+      { name: 'Cancún y Riviera Maya', place: 'Quintana Roo, México', scope: 'Internacional (México)', lat: 21.1619, lon: -86.8515, desc: 'Playas del Caribe, cenotes cristalinos y zonas arqueológicas mayas.', gear: 'Traje de baño, bloqueador biodegradable y sandalias.' },
+      { name: 'París (Torre Eiffel y Louvre)', place: 'París, Francia', scope: 'Internacional (Europa)', lat: 48.8584, lon: 2.2945, desc: 'Monumentos icónicos, museos de arte y paseos junto al río Sena.', gear: 'Calzado urbano cómodo, chaqueta ligera y paraguas compacto.' },
+      { name: 'Tokio (Shibuya, Asakusa y Monte Fuji)', place: 'Tokio, Japón', scope: 'Internacional (Asia)', lat: 35.6762, lon: 139.6503, desc: 'Templos tradicionales, barrios tecnológicos y gastronomía japonesa.', gear: 'Calzado cómodo para caminar, paraguas plegable y tarjeta de transporte.' }
+    ];
+
+    function getAllStreets() {
+      const list = [];
+      (window.NS_DATA?.v || '').split('\n').forEach(l => {
+        const r = l.split('|');
+        if (r.length >= 6) list.push({ name: r[0], city: r[1], lat: +r[2], lon: +r[3], v: +r[4], alt: r[5] });
+      });
+      return list;
+    }
+
+    function getAllWaterSpots() {
+      const spots = [];
+      const baseRivers = [
+        ['Río Jubones (Casacay)', 'Pasaje, El Oro', -3.3158, -79.7395, 0, 'Caudal variable; crece rápido cuando llueve en la cordillera.', 'río'],
+        ['Balneario Dos Bocas', 'Pasaje, El Oro', -3.3470, -79.7560, 0, 'Confluencia de dos cauces de poca profundidad.', 'balneario'],
+        ['Balneario La Cocha', 'Pasaje, El Oro', -3.3415, -79.7820, 0, 'Balneario familiar de ribera en Pasaje.', 'balneario'],
+        ['Balnearios de Casacay', 'Pasaje, El Oro', -3.3135, -79.7410, 0, 'Balnearios y comida típica junto al río Jubones.', 'balneario'],
+        ['Balneario Buenavista', 'Pasaje, El Oro', -3.3550, -79.7690, 0, 'Ribera del río Pasaje, zona de esparcimiento.', 'balneario'],
+        ['Río Pastaza (Baños)', 'Tungurahua', -1.3980, -78.4200, 1, 'Cauce fuerte y frío; no apto para nadar.', 'río'],
+        ['Río Napo (Tena)', 'Napo', -0.9938, -77.8129, 1, 'Gran caudal amazónico; actividades solo con guías.', 'río'],
+        ['Río Esmeraldas', 'Esmeraldas', 0.9650, -79.6500, 1, 'Gran caudal con influencia de marea; riesgo en crecidas.', 'río'],
+        ['Río Guayas', 'Guayas', -2.2000, -79.8800, 2, 'Estuario con mareas fuertes; no apto para bañarse.', 'río']
+      ];
+      const baseBeaches = [
+        ['Playa de Jambelí', 'Isla Jambelí, El Oro', -3.2606, -80.0116, 1, 'Oleaje moderado; viaje solo en lancha autorizada y con chaleco.', 'playa'],
+        ['Playa Bajo Alto', 'El Guabo, El Oro', -3.2915, -79.8920, 1, 'Aguas de estuario con corrientes; nade cerca de la orilla.', 'playa'],
+        ['Playa de Salinas', 'Santa Elena', -2.2167, -80.9500, 0, 'Bahía generalmente tranquila; atienda las banderas de playa.', 'playa'],
+        ['Playa de Montañita', 'Santa Elena', -1.8281, -80.7522, 1, 'Oleaje fuerte y resacas frecuentes (zona de surf).', 'playa'],
+        ['Playa de Puerto López', 'Manabí', -1.5567, -80.8081, 0, 'Bahía de oleaje moderado y aguas abrigadas.', 'playa'],
+        ['Playa de Atacames', 'Esmeraldas', 0.8692, -79.8417, 1, 'Oleaje y resaca variables; nade entre banderas.', 'playa']
+      ];
+      baseRivers.forEach(r => spots.push(r));
+      baseBeaches.forEach(r => spots.push(r));
+      (window.NS_DATA?.r || '').split('\n').forEach(l => {
+        const r = l.split('|');
+        if (r.length >= 6 && !spots.some(s => norm(s[0]) === norm(r[0]))) spots.push([r[0], r[1], +r[2], +r[3], +r[4], r[5], 'balneario / cascada']);
+      });
+      (window.NS_DATA?.p || '').split('\n').forEach(l => {
+        const r = l.split('|');
+        if (r.length >= 6 && !spots.some(s => norm(s[0]).includes(norm(r[0])))) spots.push([r[0], r[1], +r[2], +r[3], +r[4], r[5], 'playa']);
+      });
+      return spots;
+    }
+
+    function getAllRestaurants() {
+      const list = [
+        ['Marisquerías del malecón de Puerto Bolívar', 'Machala, El Oro', -3.2667, -79.9667, 'Cangrejo, ceviche de concha y camarón', 'Prefiera locales techados y revise la marea.'],
+        ['Mercado Central de Pasaje (comedores)', 'Pasaje, El Oro', -3.3262, -79.8058, 'Caldo de bolas de verde, seco de gallina y jugos', 'Opción cubierta ideal para días de lluvia.'],
+        ['Restaurantes campestres de Casacay', 'Pasaje, El Oro', -3.3140, -79.7425, 'Pescado frito, tilapia y platos criollos', 'Confirme el acceso vial y evite la ribera si llovió río arriba.'],
+        ['Zona de cevicherías de Urdesa', 'Guayaquil, Guayas', -2.1710, -79.9090, 'Encebollado, ceviche y cangrejo criollo', 'Reserve en horas pico; las zonas bajas pueden anegarse.'],
+        ['Mercado 10 de Agosto', 'Cuenca, Azuay', -2.8985, -79.0070, 'Mote pillo, hornado y fritada', 'Bajo techo; lleve abrigo, Cuenca es fresca y lluviosa.'],
+        ['Mercado Central de Quito', 'Quito, Pichincha', -0.2185, -78.5125, 'Locro de papa, hornado y fritada', 'Lleve paraguas y evite quebradas con lluvia fuerte.'],
+        ['Malecón de Salinas (gastronomía)', 'Salinas, Santa Elena', -2.2135, -80.9540, 'Ceviche, corvina frita y encocados', 'Sombrero y protector FPS 50+ en días soleados.'],
+        ['Mercado de Tarqui', 'Manta, Manabí', -0.9490, -80.7260, 'Ceviche de pescado y viche', 'Vaya temprano: llega pescado fresco por la mañana.']
+      ];
+      (window.NS_DATA?.t || '').split('\n').forEach(l => {
+        const r = l.split('|');
+        if (r.length >= 6 && !list.some(s => norm(s[0]).includes(norm(r[0])))) list.push([r[0], r[1], +r[2], +r[3], r[4], r[5]]);
+      });
+      return list;
+    }
+
+    const AI_STOP = new Set((
+      'el la los las un una unos unas de del al en con por para sobre entre hacia hasta desde sin segun tras y o u e ni que cual cuales quien quienes como donde cuando cuanto porque ' +
+      'esta este estos estas ese esa esos esas aquel aquella aquellos aquellas mi mis tu tus su sus nuestro nuestra nuestros nuestras ' +
+      'hay va van voy vamos ir ira iran venir viene vienen salir salgo salimos entrar entro entramos pasar pasa pasan cruzar cruza llegar llega ' +
+      'hoy manana ayer ahora mismo actualmente momento rato tarde noche dia dias semana semanas clima tiempo pronostico lluvia lluvias llover lloviendo garua garuando ' +
+      'normal normales suspendidas suspendida clase clases colegio colegios escuela escuelas unidad educativa instituto plantel ' +
+      'calle calles avenida av via vias sector sectores puente canal paso transitable inundada inundado inundacion agua ' +
+      'rio rios playa playas balneario balnearios cascada nadar banar banarse restaurante restaurantes comer comida sitio lugar lugares turismo turistico ' +
+      'pasaje machala guayaquil quito cuenca ambato portoviejo manta loja esmeraldas riobamba ibarra babahoyo quevedo duran salinas santa rosa huaquillas arenillas guabo pinas zaruma santo domingo latacunga tena puyo ecuador'
+    ).split(' '));
+
+    function matchBestSchool(qNorm) {
+      const cols = window.NS_COL || [];
+      const mentionedCity = (window.NS_CIT || []).find(c => (' ' + qNorm + ' ').includes(' ' + norm(c[0]) + ' '));
+      const cleanTokens = qNorm.split(' ').filter(t => t.length >= 2 && !AI_STOP.has(t));
+      if (!cleanTokens.length) return null;
+
+      let best = null;
+      let bestScore = 0;
+
+      cols.forEach(r => {
+        const fullName = norm(r[0]);
+        const shortName = norm(r[0].replace(/^(Unidad Educativa|Colegio|Instituto Nacional|Colegio Nacional|Colegio Experimental|Unidad Educativa Particular|Unidad Educativa Municipal)\s+/i, ''));
+        const cityMatch = mentionedCity && norm(r[1]) === norm(mentionedCity[0]);
+
+        let score = 0;
+        const phraseJoined = cleanTokens.join(' ');
+        if (phraseJoined.length >= 4 && (shortName === phraseJoined || fullName.includes(phraseJoined))) {
+          score = 10 + phraseJoined.length * 0.2;
+        } else {
+          const shortTokens = shortName.split(' ').filter(t => t.length >= 2);
+          const hits = cleanTokens.filter(t => fullName.includes(t)).length;
+          const shortHits = cleanTokens.filter(t => shortName.includes(t)).length;
+          if (shortHits > 0) {
+            score = (shortHits / Math.max(shortTokens.length, 1)) * 5 + (hits / cleanTokens.length) * 3;
+          }
+        }
+        if (score > 0 && cityMatch) score += 3.5;
+        if (score > bestScore) {
+          bestScore = score;
+          best = r;
+        }
+      });
+
+      return bestScore >= 2.2 ? best : null;
+    }
+
+    function matchEntityFromList(qNorm, items, getNameFn, getExtraFn) {
+      const tokens = qNorm.split(' ').filter(t => t.length >= 3 && !AI_STOP.has(t));
+      const phrase = tokens.join(' ');
+      let best = null;
+      let bestScore = 0;
+
+      items.forEach(item => {
+        const nName = norm(getNameFn(item));
+        const nExtra = norm(getExtraFn ? getExtraFn(item) : '');
+        const combined = nName + ' ' + nExtra;
+
+        if (phrase.length >= 5 && nName.includes(phrase)) {
+          const sc = 10 + phrase.length * 0.2;
+          if (sc > bestScore) { bestScore = sc; best = item; }
+          return;
+        }
+        if (!tokens.length) return;
+        const nameTokens = nName.split(' ').filter(t => t.length >= 3 && !AI_STOP.has(t));
+        const hitsInName = tokens.filter(t => nName.includes(t)).length;
+        const hitsInCombined = tokens.filter(t => combined.includes(t)).length;
+        if (hitsInName >= 1 || hitsInCombined >= 2) {
+          const sc = (hitsInName / Math.max(tokens.length, 1)) * 0.7 + (hitsInName / Math.max(nameTokens.length, 1)) * 0.5 + (hitsInCombined * 0.15);
+          if (sc > bestScore) {
+            bestScore = sc;
+            best = item;
+          }
+        }
+      });
+
+      return bestScore >= 0.65 ? best : null;
+    }
+
+    window.processNimboAIQuery = async function(question) {
+      const q = norm(question);
+      const mentionedCity = (window.NS_CIT || []).find(c => (' ' + q + ' ').includes(' ' + norm(c[0]) + ' '));
+      const askSchool = /\bcolegio|\bunidad educativa|\bescuela|\binstituto|\bclases|\bplantel/.test(q);
+      const askStreet = /\bcalle|\bavenida|\bav\b|\bvia\b|\bvias\b|\bsector|\bpuente|\bcanal|\btransitable|\binundad/.test(q);
+      const askWater = /\bbalneario|\brio\b|\brios\b|\bplaya|\bplayas|\bcascada|\bnadar|\bbanarse|\bcocha|\bjubones|\bdos bocas|\bcasacay|\bjambeli|\bsalinas|\bmontanita/.test(q);
+      const askFood = /\brestaurante|\brestaurantes|\bcomer|\bcomida|\bmarisqueria|\bcevicheria|\bmercado|\bplato|\bgastronomia/.test(q);
+      const askTourism = /\bturismo|\bturistico|\bturistica|\bvisitar|\bconocer|\bpasear|\bviajar|\bmaravilla|\bmirador|\bparque nacional/.test(q);
+      const askWeek = /\bsemana|\bproximos dias|\bpronostico|\bsiete dias|\b7 dias|\bfin de semana|\bmanana/.test(q);
+      const askHazard = /\btormenta|\bray|\binundaci|\banegam|\bdesbord|\bemergencia|\bcrecida/.test(q);
+
+      // 1. Consulta sobre un colegio o clases
+      if (askSchool || matchBestSchool(q)) {
+        const schoolHit = matchBestSchool(q);
+        if (schoolHit) {
+          const [sName, sCity, sLat, sLon, sVuln, sRef] = schoolHit;
+          const wx = await window.nsWx(Number(sLat), Number(sLon));
+          const v = Number(sVuln || 2);
+          const s = (wx.pp >= 80 || wx.mm >= 4) ? 2 : (wx.pp >= 50 || wx.mm >= 0.4) ? 1 : 0;
+          const jornada = (s === 2 || (s === 1 && v === 1))
+            ? 'Clases en alerta preventiva / vigilar comunicados oficiales del Distrito Educativo (posible modalidad no presencial si persiste lluvia fuerte)'
+            : s === 1
+              ? 'Clases normales con precaución en entradas y calles de acceso'
+              : 'Clases normales (sin novedades meteorológicas)';
+
+          const streets = getAllStreets().filter(st => norm(st.city) === norm(sCity));
+          const nearby = streets
+            .map(st => ({ ...st, dist: Math.hypot((st.lat - Number(sLat)) * 111, (st.lon - Number(sLon)) * 111) }))
+            .sort((a, b) => a.dist - b.dist)
+            .slice(0, 3);
+
+          const viasHtml = nearby.length
+            ? nearby.map(st => {
+                const stState = (wx.mm >= 4 || (wx.pp >= 85 && st.v === 1)) ? 'Posible anegamiento' : (wx.mm >= 0.4 || wx.pp >= 55) ? 'Calzada húmeda / precaución' : 'Transitable';
+                return `• <strong>${esc(st.name)}</strong>: ${stState} (alternativa: ${esc(st.alt)})`;
+              }).join('<br>')
+            : `• Accesos principales de ${esc(sCity)} sin reportes de cierre.`;
+
+          const consejo = s === 2
+            ? 'Salir con anticipación, llevar impermeable y evitar calles bajas con agua acumulada.'
+            : s === 1
+              ? 'Llevar paraguas o chompa impermeable para la entrada y salida.'
+              : 'Jornada regular; llevar hidratación y protector solar si el cielo está despejado.';
+
+          return `<strong>🎓 ${esc(sName)} (${esc(sCity)})</strong><br>` +
+            `• <strong>Ubicación exacta:</strong> ${esc(sRef)} (GPS: ${Number(sLat).toFixed(5)}, ${Number(sLon).toFixed(5)})<br>` +
+            `• <strong>Clima actual en el plantel:</strong> ${wx.info.emoji} ${esc(wx.info.verdict)} · ${wx.t}°C (sensación ${wx.ap}°C), humedad ${wx.hum}%, viento ${wx.wind} km/h, lluvia ${wx.mm} mm/h, prob. 6 h: ${wx.pp}%<br>` +
+            `• <strong>Estado de clases:</strong> ${jornada}<br>` +
+            `• <strong>Vías cercanas de acceso:</strong><br>${viasHtml}<br>` +
+            `• <strong>Recomendación:</strong> ${consejo}`;
+        }
+
+        if (mentionedCity) {
+          const colsInCity = (window.NS_COL || []).filter(r => norm(r[1]) === norm(mentionedCity[0]));
+          if (colsInCity.length) {
+            const wx = await window.nsWx(mentionedCity[1], mentionedCity[2]);
+            const listTxt = colsInCity.slice(0, 10).map(r => `• <strong>${esc(r[0])}</strong> (${esc(r[5] || r[1])})`).join('<br>');
+            return `<strong>🎓 Colegios monitoreados en ${esc(mentionedCity[0])} (${colsInCity.length} planteles)</strong><br>` +
+              `Clima actual: ${wx.info.emoji} ${esc(wx.info.verdict)} (${wx.t}°C · lluvia ${wx.mm} mm/h · prob. 6 h: ${wx.pp}%).<br>${listTxt}<br>` +
+              `<em>Escribe el nombre exacto de cualquiera de estos colegios para ver su estado de clases y vías de acceso.</em>`;
+          }
+        }
+      }
+
+      // 2. Consulta sobre calles, avenidas o vías
+      if (askStreet) {
+        const streetHit = matchEntityFromList(q, getAllStreets(), s => s.name, s => s.city);
+        if (streetHit) {
+          const wx = await window.nsWx(streetHit.lat, streetHit.lon);
+          const lvl = (wx.mm >= 4 || (wx.pp >= 85 && streetHit.v === 1)) ? 0 : (wx.mm >= 0.4 || wx.pp >= 55) ? 1 : 2;
+          const estadoTxt = ['Inundada / Cerrada (evitar paso)', 'Precaución / Posible acumulación de agua', 'Transitable (sin anegamiento)'][lvl];
+          const aguaTxt = ['Más de 30 cm de agua en tramos bajos', 'Entre 5 y 15 cm en cunetas o zonas bajas', 'Sin acumulación significativa de agua'][lvl];
+          return `<strong>🛣️ ${esc(streetHit.name)} — ${esc(streetHit.city)}</strong><br>` +
+            `• <strong>Estado actual:</strong> ${estadoTxt}<br>` +
+            `• <strong>Clima en el tramo:</strong> ${wx.info.emoji} ${esc(wx.info.verdict)} (${wx.t}°C, lluvia ${wx.mm} mm/h, prob. 6 h: ${wx.pp}%)<br>` +
+            `• <strong>Nivel estimado de agua:</strong> ${aguaTxt}<br>` +
+            `• <strong>Ruta alterna recomendada:</strong> ${esc(streetHit.alt)}`;
+        }
+        if (mentionedCity) {
+          const cityStreets = getAllStreets().filter(s => norm(s.city) === norm(mentionedCity[0]));
+          if (cityStreets.length) {
+            const wx = await window.nsWx(mentionedCity[1], mentionedCity[2]);
+            const rowsTxt = cityStreets.slice(0, 8).map(s => `• <strong>${esc(s.name)}</strong> — alterna: ${esc(s.alt)}`).join('<br>');
+            return `<strong>🛣️ Calles y vías vigiladas en ${esc(mentionedCity[0])} (${cityStreets.length} tramos)</strong><br>` +
+              `Clima actual: ${wx.info.emoji} ${esc(wx.info.verdict)} (${wx.t}°C · lluvia ${wx.mm} mm/h · prob. 6 h: ${wx.pp}%).<br>${rowsTxt}`;
+          }
+        }
+      }
+
+      // 3. Consulta sobre ríos, balnearios o playas
+      if (askWater) {
+        const waterHit = matchEntityFromList(q, getAllWaterSpots(), r => r[0], r => r[1]);
+        if (waterHit) {
+          const [wName, wPlace, wLat, wLon, wRisk, wDesc, wKind] = waterHit;
+          const wx = await window.nsWx(Number(wLat), Number(wLon));
+          const rainLvl = wx.mm >= 3 || wx.pp >= 75 ? 2 : wx.mm >= 0.4 || wx.pp >= 45 ? 1 : 0;
+          const finalLvl = Math.min(2, Number(wRisk) + rainLvl);
+          const verdict = finalLvl === 0
+            ? 'Seguro para visitar con precaución habitual'
+            : finalLvl === 1
+              ? 'Precaución (vigilar caudal, oleaje o lluvia cercana)'
+              : 'Peligroso / No recomendado en este momento';
+          const gear = finalLvl === 0
+            ? 'Traje de baño, bloqueador solar, sandalias antideslizantes y agua.'
+            : 'Calzado cerrado antideslizante, impermeable y mantenerse alejado de la orilla.';
+          return `<strong>🌊 ${esc(wName)} (${esc(wPlace)})</strong><br>` +
+            `• <strong>Veredicto en vivo:</strong> ${verdict}<br>` +
+            `• <strong>Clima actual:</strong> ${wx.info.emoji} ${esc(wx.info.verdict)} · ${wx.t}°C, viento ${wx.wind} km/h, lluvia ${wx.mm} mm/h, prob. 6 h: ${wx.pp}%<br>` +
+            `• <strong>Condición del ${esc(wKind)}:</strong> ${esc(wDesc)}<br>` +
+            `• <strong>Qué llevar:</strong> ${gear}`;
+        }
+      }
+
+      // 4. Consulta sobre gastronomía o restaurantes
+      if (askFood) {
+        const foodHit = matchEntityFromList(q, getAllRestaurants(), r => r[0], r => r[1] + ' ' + r[4]);
+        if (foodHit) {
+          const [fName, fPlace, fLat, fLon, fDish, fTip] = foodHit;
+          const wx = await window.nsWx(Number(fLat), Number(fLon));
+          const rainTip = (wx.pp >= 55 || wx.mm >= 0.4)
+            ? 'Hay probabilidad de lluvia: prioriza mesas bajo techo y revisa el acceso vial.'
+            : 'Clima favorable para acudir con tranquilidad.';
+          return `<strong>🍽️ ${esc(fName)} (${esc(fPlace)})</strong><br>` +
+            `• <strong>Especialidades:</strong> ${esc(fDish)}<br>` +
+            `• <strong>Clima en la zona:</strong> ${wx.info.emoji} ${esc(wx.info.verdict)} (${wx.t}°C, lluvia ${wx.mm} mm/h, prob. 6 h: ${wx.pp}%)<br>` +
+            `• <strong>Recomendación:</strong> ${esc(fTip)} ${rainTip}`;
+        }
+        if (mentionedCity) {
+          const cityFoods = getAllRestaurants().filter(r => norm(r[1]).includes(norm(mentionedCity[0])));
+          if (cityFoods.length) {
+            const wx = await window.nsWx(mentionedCity[1], mentionedCity[2]);
+            const listTxt = cityFoods.map(r => `• <strong>${esc(r[0])}</strong>: ${esc(r[4])} (${esc(r[5])})`).join('<br>');
+            return `<strong>🍽️ Dónde comer en ${esc(mentionedCity[0])}</strong> (${wx.t}°C · ${esc(wx.info.verdict)})<br>${listTxt}`;
+          }
+        }
+      }
+
+      // 5. Consulta sobre lugares turísticos
+      if (askTourism || matchEntityFromList(q, TOURISM_DB, t => t.name, t => t.place)) {
+        const tourHit = matchEntityFromList(q, TOURISM_DB, t => t.name, t => t.place + ' ' + t.desc);
+        if (tourHit) {
+          const wx = await window.nsWx(tourHit.lat, tourHit.lon);
+          const rainAlert = (wx.pp >= 65 || wx.mm >= 1.5)
+            ? '⚠️ Se prevén lluvias en las próximas horas; lleva impermeable y verifica horarios.'
+            : '✅ Buenas condiciones meteorológicas para realizar la visita.';
+          return `<strong>🧭 ${esc(tourHit.name)} — ${esc(tourHit.place)}</strong> (${esc(tourHit.scope)})<br>` +
+            `• <strong>Descripción:</strong> ${esc(tourHit.desc)}<br>` +
+            `• <strong>Clima actual en el destino:</strong> ${wx.info.emoji} ${esc(wx.info.verdict)} · ${wx.t}°C (sensación ${wx.ap}°C), humedad ${wx.hum}%, prob. lluvia 6 h: ${wx.pp}%<br>` +
+            `• <strong>Estado de visita:</strong> ${rainAlert}<br>` +
+            `• <strong>Equipamiento recomendado:</strong> ${esc(tourHit.gear)}`;
+        }
+        const isIntl = /otro|otros pais|internacional|mundo|extranjero|peru|colombia|mexico|europa|asia|paris|tokio|machu|cartagena|cancun/.test(q);
+        const sample = TOURISM_DB.filter(t => isIntl ? t.scope !== 'Ecuador' : t.scope === 'Ecuador').slice(0, 7);
+        const title = isIntl ? 'Zonas turísticas internacionales disponibles en Nimbo AI' : 'Zonas turísticas destacadas en Ecuador';
+        return `<strong>🧭 ${title}</strong><br>` +
+          sample.map(t => `• <strong>${esc(t.name)}</strong> (${esc(t.place)}): ${esc(t.desc)}`).join('<br>') +
+          `<br><em>Pregúntame por cualquiera de estos destinos para consultar su clima en vivo y qué llevar.</em>`;
+      }
+
+      // 6. Pronóstico semanal de 7 días
+      if (askWeek && typeof nsWeekData === 'function') {
+        const base = mentionedCity || (window.NS && NS.city && NS.city[1] != null ? NS.city : ['Pasaje', -3.3256, -79.8069]);
+        const d = await nsWeekData(base[1], base[2]);
+        const dl = d.daily;
+        const days = dl.time.map((t, i) => ({
+          f: new Date(t + 'T12:00:00').toLocaleDateString('es-EC', { weekday: 'short', day: 'numeric' }),
+          tx: Math.round(dl.temperature_2m_max[i]),
+          tn: Math.round(dl.temperature_2m_min[i]),
+          pp: dl.precipitation_probability_max[i] || 0,
+          mm: +(dl.precipitation_sum[i] || 0).toFixed(1)
+        }));
+        const wet = days.filter(x => x.pp >= 50 || x.mm >= 3);
+        const rango = `${Math.min(...days.map(x => x.tn))}–${Math.max(...days.map(x => x.tx))}°C`;
+        const detalle = wet.length
+          ? `Días con mayor lluvia: ${wet.map(x => `${x.f} (${x.pp}%, ${x.mm} mm)`).join(', ')}.`
+          : 'Semana mayormente seca con lluvias aisladas de baja intensidad.';
+        return `<strong>📅 Pronóstico 7 días — ${esc(base[0])}</strong><br>` +
+          `• <strong>Rango térmico semanal:</strong> ${rango}<br>` +
+          `• <strong>Panorama de lluvias:</strong> ${detalle}<br>` +
+          `• <strong>Detalle diario:</strong> ${days.map(x => `${x.f}: ${x.tn}°/${x.tx}°C (${x.pp}% · ${x.mm} mm)`).join(' · ')}`;
+      }
+
+      // 7. Consulta directa por ciudad de Ecuador (escaneo completo de zonas + clima)
+      if (mentionedCity) {
+        const scan = await window.nsScanCityZones(mentionedCity[0] + ', Ecuador', mentionedCity[1], mentionedCity[2]);
+        const wx = await window.nsWx(mentionedCity[1], mentionedCity[2]);
+        const g = scan.general;
+        const zonasInfo = [
+          scan.drizzling.length ? `• <strong>Garuando:</strong> ${esc(scan.drizzling.join(', '))}` : '',
+          scan.raining.length ? `• <strong>Lloviendo:</strong> ${esc(scan.raining.join(', '))}` : '',
+          scan.sunny.length ? `• <strong>Soleado/Despejado:</strong> ${esc(scan.sunny.join(', '))}` : '',
+          scan.normal.length ? `• <strong>Nublado/Normal:</strong> ${esc(scan.normal.join(', '))}` : ''
+        ].filter(Boolean).join('<br>');
+        const alertExtra = askHazard
+          ? `<br>• <strong>Seguridad y prevención:</strong> Evita cruzar corrientes de agua, mantente lejos de postes o árboles en tormenta y consulta la pestaña <em>Calles e Inundaciones</em>.`
+          : '';
+        return `<strong>🌦️ Estado en vivo de ${esc(mentionedCity[0])}, Ecuador</strong><br>` +
+          `• <strong>Clima general:</strong> ${g.icon} ${esc(g.label)} · ${wx.t}°C (sensación ${wx.ap}°C), humedad ${wx.hum}%, viento ${wx.wind} km/h, lluvia actual ${wx.mm} mm/h, prob. 6 h: ${wx.pp}%<br>` +
+          `${zonasInfo}${alertExtra}`;
+      }
+
+      // 8. Búsqueda global de cualquier ciudad o lugar del mundo
+      const cleaned = question
+        .replace(/[¿?¡!.,;:()]/g, ' ')
+        .replace(/\b(como esta|como esta el|clima en|llueve en|lloviendo en|garuando en|pronostico de|pronostico en|temperatura en|tiempo en|esta lloviendo en|que tal el clima en|dime el clima de|clima de)\b/gi, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+      if (cleaned.length >= 2) {
+        try {
+          const geoRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(cleaned)}&count=1&language=es&format=json`);
+          const geo = await geoRes.json();
+          if (geo && geo.results && geo.results[0]) {
+            const p = geo.results[0];
+            const label = `${p.name}${p.admin1 ? ', ' + p.admin1 : ''}${p.country ? ', ' + p.country : ''}`;
+            const wx = await window.nsWx(p.latitude, p.longitude);
+            return `<strong>🌍 Clima en vivo — ${esc(label)}</strong><br>` +
+              `• <strong>Condición actual:</strong> ${wx.info.emoji} ${esc(wx.info.verdict)} (${esc(wx.info.label)})<br>` +
+              `• <strong>Temperatura:</strong> ${wx.t}°C (sensación ${wx.ap}°C) · <strong>Humedad:</strong> ${wx.hum}% · <strong>Viento:</strong> ${wx.wind} km/h<br>` +
+              `• <strong>Precipitación actual:</strong> ${wx.mm} mm/h · <strong>Prob. lluvia 6 h:</strong> ${wx.pp}% (${wx.mm6} mm est.)<br>` +
+              `• <strong>Consejo:</strong> ${esc(wx.info.advice)}`;
+          }
+        } catch (e) {}
+      }
+
+      // 9. Resumen por defecto de Pasaje
+      const scanPasaje = await window.nsScanCityZones('Pasaje, Ecuador', -3.3256, -79.8069);
+      const wxP = await window.nsWx(-3.3256, -79.8069);
+      return `<strong>🌦️ Panorama actual en Pasaje, El Oro</strong><br>` +
+        `• <strong>Clima general:</strong> ${scanPasaje.general.icon} ${esc(scanPasaje.general.label)} · ${wxP.t}°C · lluvia ${wxP.mm} mm/h · prob. 6 h: ${wxP.pp}%<br>` +
+        `• <strong>Garuando:</strong> ${scanPasaje.drizzling.length ? esc(scanPasaje.drizzling.join(', ')) : 'Ningún sector'}<br>` +
+        `• <strong>Lloviendo:</strong> ${scanPasaje.raining.length ? esc(scanPasaje.raining.join(', ')) : 'Ningún sector'}<br>` +
+        `• <strong>Soleado / Normal:</strong> ${esc([...scanPasaje.sunny, ...scanPasaje.normal].join(', '))}<br>` +
+        `<em>Puedes preguntarme por cualquier colegio, calle, río, playa, restaurante, destino turístico o ciudad de Ecuador y del mundo.</em>`;
+    };
+
+    // =========================================================================
+    // E. SINCRONIZACIÓN DE SELECTORES Y ARRANQUE V3.5
+    // =========================================================================
+    function syncAllSelectors() {
+      const coSel = document.getElementById('coCity');
+      if (coSel && Array.isArray(window.NS_COL)) {
+        const curVal = coSel.value || 'Pasaje';
+        const citiesWithSchools = [...new Set(window.NS_COL.map(r => r[1]))];
+        coSel.innerHTML = citiesWithSchools.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+        if (citiesWithSchools.includes(curVal)) coSel.value = curVal;
+      }
+
+      const ecSel = document.getElementById('nsEcSel');
+      const ecDl = document.getElementById('nsEcDl');
+      if (ecSel && Array.isArray(window.NS_CIT)) {
+        const prev = ecSel.value;
+        ecSel.innerHTML = '<option value="">Todas las ciudades de Ecuador (' + window.NS_CIT.length + ')…</option>' +
+          window.NS_CIT.map(c => `<option value="${esc(c[0])}">${esc(c[0])}, Ecuador</option>`).join('');
+        if (prev) ecSel.value = prev;
+      }
+      if (ecDl && Array.isArray(window.NS_CIT)) {
+        ecDl.innerHTML = window.NS_CIT.map(c => `<option value="${esc(c[0])}">`).join('');
+      }
+    }
+
+    function bootV35() {
+      syncAllSelectors();
+      wrapCityForecasts();
+      enhanceSchoolCardsWithMapPin();
+      enhanceMapQuickFilters();
+      if (window.NS && NS.co && typeof NS.co.r === 'function') NS.co.r();
+      if (window.NS && NS.cy && typeof NS.cy.ui === 'function') NS.cy.ui();
+      if (window.NS && NS.m && typeof NS.mk === 'function') NS.mk();
+      const st = window.nsWeekState || { name: 'Pasaje, Ecuador', lat: -3.3256, lon: -79.8069 };
+      window.nsScanCityZones(st.name, st.lat, st.lon).then(scan => {
+        renderPronosticoZoneCard(scan);
+        updateVeredictoSectorsLive(scan);
+      }).catch(() => {});
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootV35);
+    } else {
+      bootV35();
+    }
+    setTimeout(bootV35, 350);
+    setTimeout(bootV35, 1300);
   })();
   </script>
 
